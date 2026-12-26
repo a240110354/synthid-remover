@@ -162,10 +162,84 @@ async function contactRoute(request, env) {
   return json({ stored: true });
 }
 
-async function eventsRoute(request) {
-  // Aggregate site events: accepted without identifiers, never stored.
+// The measurement contract (owner-accounts.md, "Events"): POST /api/_site/events
+// takes { name, path, props, sid } or { events: [...] }, keeps each permitted
+// event once in the D1 bound as DB (table shipsite_events), and refuses
+// reserved server-only names. Without the event database the writer says so
+// instead of pretending the event was kept.
+const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
+const VISIT_ID = /^[0-9a-f]{16}$/;
+const SERVER_ONLY_EVENTS = new Set([
+  "checkout_started", "checkout_completed", "checkout_expired", "purchase",
+  "refund", "payment_failed", "paid_task",
+]);
+
+function cleanProps(value) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+  const props = {};
+  for (const [key, val] of Object.entries(value).slice(0, 24)) {
+    if (!/^[a-z_][a-z0-9_]{0,39}$/i.test(key)) continue;
+    if (typeof val === "string") props[key] = val.slice(0, 200);
+    else if (typeof val === "number" && Number.isFinite(val)) props[key] = val;
+    else if (typeof val === "boolean") props[key] = val;
+  }
+  return props;
+}
+
+// The visitor rate limit applies where a visitor key exists (QA's header);
+// aggregate traffic carries no identifier to rate-limit against.
+const rateBuckets = new Map();
+function rateLimited(visitorKey) {
+  if (!visitorKey) return false;
+  const now = Date.now();
+  const bucket = rateBuckets.get(visitorKey) ?? [];
+  const fresh = bucket.filter((at) => now - at < 60_000);
+  if (fresh.length >= 120) {
+    rateBuckets.set(visitorKey, fresh);
+    return true;
+  }
+  fresh.push(now);
+  rateBuckets.set(visitorKey, fresh);
+  if (rateBuckets.size > 1000) rateBuckets.clear();
+  return false;
+}
+
+async function eventsRoute(request, env) {
   if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
-  return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
+  let body;
+  try { body = await request.json(); } catch { return json({ error: "invalid_json" }, 400); }
+  const sent = Array.isArray(body?.events) ? body.events : [body];
+  if (!sent.length || sent.length > 20) return json({ error: "invalid_batch" }, 400);
+  const probe = request.headers.get("x-shipsite-probe") === "1" || Boolean(request.headers.get("x-shipsite-qa-visit"));
+  const events = [];
+  for (const item of sent) {
+    const name = typeof item?.name === "string" ? item.name : "";
+    if (!EVENT_NAME.test(name)) return json({ error: "invalid_event" }, 400);
+    if (SERVER_ONLY_EVENTS.has(name)) return json({ error: "reserved_event" }, 400);
+    const path = typeof item?.path === "string" && item.path.startsWith("/") ? item.path.split("?")[0].slice(0, 300) : "/";
+    const sid = typeof item?.sid === "string" && VISIT_ID.test(item.sid) ? item.sid : "";
+    const props = cleanProps(item?.props);
+    if (probe || props.probe === 1 || props.probe === "1") props.probe = 1;
+    events.push({ name, path, sid, props });
+  }
+  if (!env.DB) {
+    return json(
+      {
+        error: "storage_unavailable",
+        message: "The event was not stored: this site's event storage is not connected yet.",
+      },
+      503
+    );
+  }
+  const visitorKey = request.headers.get("x-shipsite-qa-visit") || request.headers.get("x-shipsite-probe");
+  if (rateLimited(visitorKey)) return json({ error: "rate_limited" }, 429);
+  const occurredAt = new Date().toISOString();
+  for (const event of events) {
+    await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
+      .bind(`evt_${crypto.randomUUID().replaceAll("-", "").slice(0, 16)}`, event.name, event.path, JSON.stringify(event.props), occurredAt, event.sid)
+      .run();
+  }
+  return json({ stored: events.length });
 }
 
 export async function handleShipsiteApi(request, env, ctx) {
@@ -173,7 +247,7 @@ export async function handleShipsiteApi(request, env, ctx) {
   const path = url.pathname;
   if (!path.startsWith("/api/")) return null;
   if (path.startsWith("/api/auth/")) return handleShipsiteAuth(request, env);
-  if (path === "/api/_site/events") return eventsRoute(request);
+  if (path === "/api/_site/events") return eventsRoute(request, env);
   if (path === "/api/_site/contact") {
     if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
     return contactRoute(request, env);

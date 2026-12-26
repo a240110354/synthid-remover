@@ -7,6 +7,7 @@
 // every look.
 import "./frame.css";
 import "./globals.css";
+import SiteAnalytics from "@/components/SiteAnalytics";
 
 export const metadata = {
   // Native home pages can bypass PageRenderer. Stamp the shared layout once.
@@ -16,5 +17,11 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <>
+      {children}
+      {/* The owner's vendor analytics (GA4, Clarity; production builds only). */}
+      <SiteAnalytics />
+    </>
+  );
 }
