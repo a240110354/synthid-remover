@@ -134,8 +134,7 @@ export default function PricingPage({ content, config }: { content: PageContent;
     <>
       <SiteHeader config={config} />
       <main id="main" className="page-pricing">
-        <div className="ss-container">
-          <header className="page-title">
+        <header className="page-title">
             <h1>{content.h1}</h1>
             <p className="page-title-lede">{inline(content.heroText ?? "")}</p>
           </header>
@@ -143,7 +142,6 @@ export default function PricingPage({ content, config }: { content: PageContent;
           <div className="legal-end">
             <a className="ss-primary ss-cta" href="/">{ui.freeCta}</a>
           </div>
-        </div>
       </main>
       <SiteFooter config={config} />
     </>
