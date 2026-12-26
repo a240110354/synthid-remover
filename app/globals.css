@@ -444,3 +444,14 @@ table.ss-table {
 
 /* Field edges stand at 3:1 against their ground (WCAG 1.4.11). */
 .ss-field-input, select, textarea { border-color: var(--text-quiet); }
+
+/* Reading rhythm: one measure for body text and one for headings on every
+   page (the kit's tokens), and line breaks that fall between phrases.
+   The kit ships --ss-measure at 960px; the reading-text measure QA asks for
+   is 45–90 characters, so the site sets the token at 80ch and every cap
+   (.ss-flow, this file's rules) picks it up together. */
+:root { --ss-measure: min(80ch, 48rem); }
+main :is(h1, h2, h3, .ss-lead) { text-wrap: balance; }
+main :is(h2, h3) { max-inline-size: var(--ss-lead); }
+main :is(p, li) { text-wrap: pretty; max-inline-size: var(--ss-measure); }
+main :is(p.ss-lead, p.lead, .ss-hero-lead) { max-inline-size: var(--ss-lead); }

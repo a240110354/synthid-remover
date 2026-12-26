@@ -46,7 +46,7 @@
       "items": [
         {
           "title": "No guarantees",
-          "body": "Watermark removal here is best effort. No output can promise that a given checker stops reading the file, and detection methods change over time."
+          "body": "Watermark removal here is best effort. No output can promise that a given checker stops reading the file, and detection methods change over time. Google's own [SynthID Detector](https://synthid.com/) now checks an uploaded image for the watermark from anyone's browser, and it reports how likely the file is to carry one, not a promise either way."
         },
         {
           "title": "Your files, your duty",

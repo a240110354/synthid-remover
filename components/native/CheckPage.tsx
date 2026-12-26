@@ -8,6 +8,7 @@ import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import type { PageContent } from "@/lib/content";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { imageDerivatives } from "@/lib/images";
 import InspectTool from "./InspectTool";
 import SampleRunButton from "./SampleRunButton";
 
@@ -26,19 +27,33 @@ type SectionLike = {
   };
 };
 
+/** The worked example the plan ships as an interior export with the inspected corner region at bottom-right. */
+const EXAMPLE_REPORT_SRC = "/images/example-report-file.png";
+
 /** The red-pencil bracket the page draws over the sample's corner mark. */
 function ReportFigure({ ui }: { ui: ReturnType<typeof uiStringsFor> }) {
+  const derivatives = imageDerivatives(EXAMPLE_REPORT_SRC);
   return (
     <figure className="report-figure" data-shipsite-sample="">
       <div className="report-figure-media">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/samples/ai-watermark-sample.png"
-          alt="Sample AI-generated image with a generator's mark in the bottom-right corner"
-          width={768}
-          height={512}
-          loading="lazy"
-        />
+        <picture>
+          {derivatives?.sources.map((source) => (
+            <source
+              key={source.type}
+              type={source.type}
+              srcSet={source.srcSet}
+              sizes="(min-width: 720px) 460px, 92vw"
+            />
+          ))}
+          <img
+            src={EXAMPLE_REPORT_SRC}
+            alt="Sample export from the checker: an AI-generated interior photo with the corner region the report inspects marked at bottom-right"
+            width={derivatives?.width ?? 1322}
+            height={derivatives?.height ?? 1300}
+            loading="lazy"
+          />
+        </picture>
         <svg className="report-bracket" viewBox="0 0 72 72" aria-hidden="true" focusable="false">
           <path d="M66 6v46a14 14 0 0 1-14 14H6" fill="none" className="bracket-line" />
           <path d="M66 6h-10M66 6v10" fill="none" className="bracket-line" />
