@@ -17,6 +17,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
+- 2026-12-26 · Contact storage blocked: Cloudflare account is at its D1 database cap (11 databases, create refused 2026-12-26); no synthid-remover DB or DB binding exists yet. Code fix shipped in backend/api.mjs: ensureContactTable(env — why: wrangler d1 create synthid-remover-preview and synthid-remover both answered "You have reached the maximum number of D1 databases for your account"; verified end to end locally with a temp local-only binding: empty D1 + first POST → table+index created, {"stor (from run_1c870160-f76)
 - 2026-12-25 · Maker chose stop: The Cloudflare account owner must make room for two D1 databases by raising the account limit or safely freeing two unused slots. ShipSite can then provision se — why: This retry confirmed the account quota is still exhausted. Wrangler found no database for this site and Cloudflare rejected preview database creation. Neither environment has a verified DB binding, so mandatory setup stops before engineerin (from run_26d4545f-058)
 - 2026-12-25 · Maker chose stop: The Cloudflare account owner needs to make two D1 database slots available by increasing the quota or safely freeing unused capacity. The platform can then prov — why: Both engineers confirmed Cloudflare rejected creation at the account limit. Neither environment has a verified DB binding. The contact form must store messages in its own environment’s shipsite_contact_messages table from first preview. Reb [seen 2×] (from run_c34b2d01-515)
 

@@ -130,6 +130,34 @@ async function usageRoute(request, env, url) {
   return null;
 }
 
+// A newly provisioned D1 database ships empty: the contact schema is created
+// on the first message that touches this isolate. The promise is shared so
+// concurrent requests do not race on the same statements; a failed attempt
+// clears the promise so the next request retries instead of inheriting the
+// rejection for the isolate's lifetime.
+let contactTablePromise = null;
+function ensureContactTable(env) {
+  if (!contactTablePromise) {
+    contactTablePromise = env.DB
+      .prepare(
+        "CREATE TABLE IF NOT EXISTS shipsite_contact_messages (id TEXT PRIMARY KEY, topic TEXT, email TEXT, message TEXT, created_at TEXT)"
+      )
+      .run()
+      .then(() =>
+        env.DB
+          .prepare(
+            "CREATE INDEX IF NOT EXISTS idx_contact_email_created ON shipsite_contact_messages (email, created_at)"
+          )
+          .run()
+      )
+      .catch((error) => {
+        contactTablePromise = null;
+        throw error;
+      });
+  }
+  return contactTablePromise;
+}
+
 async function contactRoute(request, env) {
   const body = await readBody(request);
   const topic = typeof body.topic === "string" ? body.topic.slice(0, 200) : "";
@@ -153,12 +181,29 @@ async function contactRoute(request, env) {
       503
     );
   }
-  const hourAgo = new Date(Date.now() - 3600_000).toISOString();
-  const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE email = ? AND created_at >= ?").bind(email, hourAgo).first();
-  if (recent.n >= 5) return json({ error: "rate_limited", message: "Too many messages from this address in the last hour. Please try again later." }, 429);
-  await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, topic, email, message, created_at) VALUES (?, ?, ?, ?, ?)")
-    .bind(crypto.randomUUID(), topicValue, email, message, new Date().toISOString())
-    .run();
+  const storageUnavailable = () =>
+    json(
+      {
+        error: "storage_unavailable",
+        message: "The message was not stored: this site's message storage is not connected yet. Please try again later.",
+      },
+      503
+    );
+  // A newly provisioned D1 database ships empty: create the contact schema
+  // before the first read or write touches it (once per isolate).
+  try {
+    await ensureContactTable(env);
+    const hourAgo = new Date(Date.now() - 3600_000).toISOString();
+    const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE email = ? AND created_at >= ?").bind(email, hourAgo).first();
+    if (recent.n >= 5) return json({ error: "rate_limited", message: "Too many messages from this address in the last hour. Please try again later." }, 429);
+    await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, topic, email, message, created_at) VALUES (?, ?, ?, ?, ?)")
+      .bind(crypto.randomUUID(), topicValue, email, message, new Date().toISOString())
+      .run();
+  } catch {
+    // A transient database error must not become an unhandled exception:
+    // say plainly that the message was not kept.
+    return storageUnavailable();
+  }
   return json({ stored: true });
 }
 
