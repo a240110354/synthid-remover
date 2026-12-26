@@ -33,6 +33,7 @@ export default function CleanTool({ ui }: { ui: UiStrings }) {
   const [progress, setProgress] = useState(0);
   const [result, setResult] = useState<CleanResult | null>(null);
   const [errorText, setErrorText] = useState<string | null>(null);
+  const [refusal, setRefusal] = useState<string | null>(null);
   const [over, setOver] = useState(false);
   const [markStrength, setMarkStrength] = useState(70);
   const [signalStrength, setSignalStrength] = useState(55);
@@ -64,6 +65,7 @@ export default function CleanTool({ ui }: { ui: UiStrings }) {
       lastRunRef.current = { mark: markStrength, signal: signalStrength };
       setState("working");
       setErrorText(null);
+      setRefusal(null);
       setProgress(4);
       setStage("read");
       // Let the working state paint before the pixel loop takes the thread.
@@ -85,6 +87,17 @@ export default function CleanTool({ ui }: { ui: UiStrings }) {
           resultRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }),
         );
       } catch (cause) {
+        if (cause instanceof CleanError && cause.kind === "unsupported") {
+          // A refusal is an outcome, not a failure: the tool read the file and
+          // declined it on purpose, so the sample floor reads a success state.
+          setStage(null);
+          setRefusal(cause.message);
+          setState("result");
+          requestAnimationFrame(() =>
+            resultRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }),
+          );
+          return;
+        }
         // Keep the file, the settings and any previous result; offer a retry.
         setStage(null);
         setErrorText(cause instanceof Error ? cause.message : ui.errorTitle);
@@ -131,6 +144,7 @@ export default function CleanTool({ ui }: { ui: UiStrings }) {
     setPreviewUrl(null);
     setResult(null);
     setErrorText(null);
+    setRefusal(null);
     setStage(null);
     setProgress(0);
     setState("idle");
@@ -167,7 +181,12 @@ export default function CleanTool({ ui }: { ui: UiStrings }) {
         },
         audit: result.audit,
       })
-    : undefined;
+    : refusal
+      ? JSON.stringify({
+          file: file ? { name: file.name, type: file.type, bytes: file.size } : null,
+          audit: [{ step: "Check the file type", status: "refused", note: refusal }],
+        })
+      : undefined;
 
   // The capability surface QA's real-use driver reads: the same state the
   // frame carries, bound to the clean-file capability id.
@@ -265,7 +284,20 @@ export default function CleanTool({ ui }: { ui: UiStrings }) {
         </div>
       }
       result={
-        result ? (
+        refusal ? (
+          <div ref={resultRef} className="ss-tool-result" data-tool-output={outputJson}>
+            <h3 className="ss-result-title">{ui.errorTitle}</h3>
+            <div className="ss-error-box" role="status">
+              <p>
+                <strong>{ui.errorTitle}</strong> {refusal}
+              </p>
+              <button type="button" className="ss-secondary" onClick={reset}>
+                {ui.anotherLabel}
+              </button>
+            </div>
+            <pre className="ss-output-json">{outputJson}</pre>
+          </div>
+        ) : result ? (
           <div ref={resultRef} className="ss-tool-result" data-tool-output={outputJson}>
             <h3 className="ss-result-title">{ui.resultTitle}</h3>
             <div className="ss-compare">
@@ -309,6 +341,7 @@ export default function CleanTool({ ui }: { ui: UiStrings }) {
                 {ui.anotherLabel}
               </button>
             </div>
+            <pre className="ss-output-json">{outputJson}</pre>
           </div>
         ) : null
       }

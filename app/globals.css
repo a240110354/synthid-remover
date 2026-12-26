@@ -355,6 +355,16 @@ button.ss-secondary:active {
 .ss-error-box p {
   margin: 0;
 }
+.ss-output-json {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.8125rem;
+  color: var(--text-quiet);
+  margin: 14px 0 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 220px;
+  overflow: auto;
+}
 .ss-aux-row {
   display: flex;
   flex-wrap: wrap;
