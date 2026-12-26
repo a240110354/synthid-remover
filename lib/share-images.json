@@ -1,1 +1,8 @@
-{}
+{
+  "/images/example-report-file.png": {
+    "src": "/images/derived/share/example-report-file.d0a5835b.1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "sha": "d0a5835b542370e1308e4634425ab0c003dea79fc4f0860e8bf31868164278dd"
+  }
+}

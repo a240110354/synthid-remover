@@ -8,8 +8,7 @@
    page's lines, the spacing and type scale and the control sizes, and the
    line above adds its names beside Tailwind's own (p-group, gap-related,
    text-2, max-w-content; app/frame-theme.css lists them). The block below names Tailwind colour and
-   radius utilities after the site's CSS variables (bg-accent → var(--accent),
-   rounded-control → var(--radius-control), …); a variable the site does not
+   radius utilities after the site's CSS variables (bg-accent → var(--accent), rounded-control → var(--radius-control), …); a variable the site does not
    define paints nothing. Rename, extend or delete it as the design needs. */
 @theme inline {
   --color-background: var(--background);
@@ -43,3 +42,389 @@
   --radius-panel: var(--radius);
   --radius-control: var(--radius-control);
 }
+
+/* ==== Synthid Remover's own look, on the kit's geometry ====
+   The recipe (linked by the page renderer) carries the palette, the two
+   typefaces and the tool's parts. The classes below are the page
+   compositions the kit has no class of its own for: the skip link, the
+   inner pages' title blocks, the step figures, the worked sample, the
+   checker's report table, the contact form's foot and the closing actions. */
+
+/* The skip link: invisible until a keyboard user reaches it. */
+.ss-skip {
+  position: absolute;
+  left: -100vw;
+  top: 0;
+  z-index: 60;
+  background: var(--field);
+  color: var(--on-field);
+  font-weight: 700;
+  padding: 12px 18px;
+  border-radius: 0 0 10px 0;
+}
+.ss-skip:focus {
+  left: 0;
+}
+
+/* Field edges sit on light surfaces: the line token alone is short of the
+   3:1 a control edge needs, so fields and quiet buttons take the darker
+   edge token. */
+.ss-field-input,
+select,
+textarea {
+  border-color: var(--text-quiet);
+}
+
+/* Inner pages: one title block, then the kit's sections. */
+.page-home,
+.page-check,
+.page-legal,
+.page-pricing,
+.page-contact {
+  padding-bottom: 64px;
+}
+.page-title {
+  max-width: 62ch;
+}
+.page-title h1 {
+  font-size: clamp(1.9rem, 1.3rem + 2.2vw, 2.5rem);
+  margin: 40px 0 12px;
+}
+.page-title-lede {
+  color: var(--text-quiet);
+  font-size: 1.06rem;
+  line-height: 1.55;
+  max-width: 58ch;
+  margin: 0 0 8px;
+}
+
+/* Closing actions: buttons that are anchors, in the two site voices. */
+.ss-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+}
+a.ss-primary.ss-cta {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+a.ss-primary.ss-cta:hover {
+  background: var(--accent-deep);
+}
+a.ss-primary.ss-cta:active {
+  background: var(--accent-deep);
+  transform: translateY(1px);
+}
+a.ss-secondary.ss-cta {
+  border: 2px solid var(--text-quiet);
+  color: var(--field);
+  background: transparent;
+}
+a.ss-secondary.ss-cta:hover {
+  border-color: var(--field);
+  background: var(--surface-alt);
+}
+.ss-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+/* Quiet buttons that are not anchors: the sample runner, retry, clear. */
+button.ss-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--text-quiet);
+  background: var(--surface);
+  color: var(--field);
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+button.ss-secondary:hover {
+  border-color: var(--field);
+  background: var(--surface-alt);
+}
+button.ss-secondary:active {
+  background: var(--surface-alt);
+  transform: translateY(1px);
+}
+
+/* Step rows (home): the pass's cross-section beside its outcome word. */
+.ss-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 28px;
+}
+.ss-step {
+  display: grid;
+  grid-template-columns: 148px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+.ss-step-figure {
+  display: block;
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 12px;
+  line-height: 0;
+}
+.ss-step-text h3 {
+  margin: 0 0 6px;
+  font-size: 1.25rem;
+}
+.ss-step-text p {
+  margin: 0 0 10px;
+  line-height: 1.55;
+}
+@media (max-width: 640px) {
+  .ss-step {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* The cross-section figures: pixel layer, metadata strip, watermark wave. */
+.fig-line,
+.fig-dash,
+.fig-flat,
+.fig-wave,
+.fig-wave-ghost,
+.fig-brush,
+.bracket-line {
+  fill: none;
+  stroke-width: 2;
+}
+.fig-line,
+.fig-dash {
+  stroke: var(--text-quiet);
+}
+.fig-dash {
+  stroke-dasharray: 4 3;
+}
+.fig-brush {
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.fig-flat,
+.fig-wave {
+  stroke: var(--field);
+  stroke-linecap: round;
+}
+.fig-wave-ghost {
+  stroke: var(--line-soft);
+  stroke-dasharray: 3 3;
+  stroke-linecap: round;
+}
+.fig-mark {
+  fill: rgba(23, 33, 31, 0.8);
+  stroke: none;
+}
+.fig-tick {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The worked sample: the real file with the bracket over its mark. */
+.report-figure {
+  margin: 0;
+  max-width: 460px;
+}
+.report-figure-media {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface);
+  line-height: 0;
+}
+.report-figure-media img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.report-bracket {
+  position: absolute;
+  right: 3.5%;
+  bottom: 3.5%;
+  width: 16%;
+}
+.bracket-line {
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.report-figure figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  line-height: 1.5;
+}
+
+/* The checker's report table and its verdict badges. */
+.ss-result-title {
+  font-size: 1.15rem;
+  margin: 0 0 12px;
+}
+.ss-report {
+  width: 100%;
+  border-collapse: collapse;
+}
+.ss-report th,
+.ss-report td {
+  text-align: left;
+  padding: 9px 12px 9px 0;
+  vertical-align: top;
+}
+.ss-report tbody th {
+  font-weight: 700;
+  white-space: nowrap;
+}
+.ss-report tbody tr + tr {
+  border-top: 1px solid var(--line-soft);
+}
+.ss-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+.ss-badge--ok {
+  background: #d8e8dc;
+  color: #1d5233;
+}
+.ss-badge--warn {
+  background: #efe4cd;
+  color: #6d4a08;
+}
+.ss-badge--bad {
+  background: #f2dde2;
+  color: #7c2333;
+}
+.ss-badge--soft {
+  background: var(--surface-alt);
+  border: 1px solid var(--line-soft);
+  color: var(--text-quiet);
+}
+.ss-report-note {
+  color: var(--text-quiet);
+}
+.ss-detector-note {
+  margin: 14px 0 0;
+}
+.ss-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+/* Working and error states. */
+.ss-progress-line {
+  margin: 14px 0 0;
+  color: var(--text-quiet);
+}
+.ss-error-box {
+  background: #f2dde2;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  align-items: center;
+  justify-content: space-between;
+}
+.ss-error-box p {
+  margin: 0;
+}
+.ss-aux-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-top: 14px;
+}
+
+/* Table notes and source links. */
+.ss-table-note {
+  color: var(--text-quiet);
+  margin: 10px 0 0;
+}
+.ss-source {
+  font-size: 0.9rem;
+}
+
+/* Contact page: the form is the page's instrument. */
+.contact-block {
+  max-width: 560px;
+}
+.contact-block h2 {
+  font-size: 1.4rem;
+  margin: 24px 0 14px;
+}
+.ss-contact-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin-top: 6px;
+}
+.ss-contact-status {
+  margin: 0;
+  color: var(--text-quiet);
+  min-height: 1.4em;
+  max-width: 34ch;
+}
+
+/* Legal and pricing pages end with the way back to the tool. */
+.legal-end {
+  margin-top: 48px;
+}
+
+/* Footer brand row (the kit paints the rest of the footer). */
+.ss-footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ---- Tool parts the kit has no style of its own for ---- */
+
+.ss-tool-input { display: grid; gap: 16px; }
+.ss-tool-result { display: grid; gap: 4px; }
+.ss-drop-title { font-weight: 700; font-size: 1.05rem; margin: 0; }
+.ss-drop-hint { color: var(--text-quiet); margin: 4px 0 0; font-size: 0.95rem; line-height: 1.5; }
+.ss-file-input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.file-meta { color: var(--text-quiet); font-size: 0.92rem; overflow-wrap: anywhere; margin: 0; }
+.ss-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ss-compare figure { margin: 0; }
+.ss-compare img { width: 100%; height: auto; display: block; border-radius: 8px; background: var(--surface); }
+.ss-compare figcaption { font-size: 0.9rem; color: var(--text-quiet); margin-top: 6px; font-weight: 700; }
+@media (max-width: 640px) { .ss-compare { grid-template-columns: 1fr; } }
+.ss-audit-title { font-size: 1.02rem; margin: 14px 0 8px; }
+.ss-audit { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ss-audit li { display: flex; gap: 10px; align-items: baseline; }
+.ss-progress { margin-top: 14px; display: grid; gap: 8px; }
+.ss-result-meta { color: var(--text-quiet); font-size: 0.92rem; margin: 2px 0 0; }
+.ss-sample-run { white-space: nowrap; }
+
+/* Field edges stand at 3:1 against their ground (WCAG 1.4.11). */
+.ss-field-input, select, textarea { border-color: var(--text-quiet); }

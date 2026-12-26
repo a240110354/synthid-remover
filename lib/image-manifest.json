@@ -1,1 +1,28 @@
-{}
+{
+  "/images/example-report-file.png": {
+    "width": 1322,
+    "height": 1300,
+    "variants": [
+      {
+        "src": "/images/derived/example-report-file.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/example-report-file.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/example-report-file.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/example-report-file.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  }
+}

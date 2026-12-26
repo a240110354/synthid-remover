@@ -196,12 +196,18 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
+import { handleShipsiteApi } from "./backend/api.mjs";
+
 export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    // API routes answer before the assets layer: /api/auth/* (the sign-in
+    // kit), /api/pay/*, /api/usage/*, /api/_site/contact, /api/_site/events.
+    const api = await handleShipsiteApi(request, env, ctx);
+    if (api) return api;
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
