@@ -172,7 +172,7 @@ export default function CleanTool({ ui }: { ui: UiStrings }) {
   // The capability surface QA's real-use driver reads: the same state the
   // frame carries, bound to the clean-file capability id.
   return (
-    <div data-capability="clean-file" data-operation="clean-file" data-state={state}>
+    <div data-capability="clean-file" data-operation="clean-file" data-state={state === "result" ? "success" : state}>
       <ToolFrame
       id="clean-tool"
       label={ui.cleanToolLabel}
@@ -223,6 +223,7 @@ export default function CleanTool({ ui }: { ui: UiStrings }) {
           </Dropzone>
 
           <PrimaryAction
+            data-jtbd-action="start_or_confirm_processing"
             data-tool-primary=""
             aria-disabled={!ready || undefined}
             aria-busy={working || undefined}
