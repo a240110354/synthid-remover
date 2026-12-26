@@ -3,7 +3,7 @@
 // back to the tool and the FAQ follow in the approved order. The sections come
 // from content.home.json in array order — the page never reorders them.
 import type { ReactNode } from "react";
-import { Cards, Closing, Faq, HeroTool, Section, inline } from "@/components/Layout";
+import { Closing, Faq, HeroTool, Section, inline } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import type { PageContent } from "@/lib/content";
 import type { SiteConfig } from "@/lib/site-config";
@@ -111,16 +111,28 @@ export default function HomePage({ content, config }: { content: PageContent; co
       );
     }
     if (section.items?.length) {
+      // The honest-boundaries items are a fixed limit/meaning pair: a table
+      // gives the section its visual anchor and keeps every fact and link.
       return (
         <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
-          <Cards>
-            {section.items.map((item) => (
-              <article key={item.title} className="ss-card">
-                <h3>{item.title}</h3>
-                <p>{inline(item.body)}</p>
-              </article>
-            ))}
-          </Cards>
+          <div className="ss-scroll">
+            <table className="ss-table">
+              <thead>
+                <tr>
+                  <th scope="col">Limit</th>
+                  <th scope="col">What it means</th>
+                </tr>
+              </thead>
+              <tbody>
+                {section.items.map((item) => (
+                  <tr key={item.title}>
+                    <th scope="row">{item.title}</th>
+                    <td>{inline(item.body)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </Section>
       );
     }

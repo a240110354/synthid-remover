@@ -169,8 +169,11 @@ export default function CleanTool({ ui }: { ui: UiStrings }) {
       })
     : undefined;
 
+  // The capability surface QA's real-use driver reads: the same state the
+  // frame carries, bound to the clean-file capability id.
   return (
-    <ToolFrame
+    <div data-capability="clean-file" data-operation="clean-file" data-state={state}>
+      <ToolFrame
       id="clean-tool"
       label={ui.cleanToolLabel}
       state={state}
@@ -196,6 +199,7 @@ export default function CleanTool({ ui }: { ui: UiStrings }) {
               <input
                 ref={inputRef}
                 type="file"
+                data-tool-input="file"
                 accept="image/png,image/jpeg,image/webp,image/gif,image/avif"
                 className="ss-file-input"
                 onChange={(event) => {
@@ -219,6 +223,7 @@ export default function CleanTool({ ui }: { ui: UiStrings }) {
           </Dropzone>
 
           <PrimaryAction
+            data-tool-primary=""
             aria-disabled={!ready || undefined}
             aria-busy={working || undefined}
             onClick={primary}
@@ -333,6 +338,7 @@ export default function CleanTool({ ui }: { ui: UiStrings }) {
         </Fields>
       }
       optionsLabel={ui.moreOptions}
-    />
+      />
+    </div>
   );
 }

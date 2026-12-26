@@ -371,6 +371,12 @@ button.ss-secondary:active {
 .ss-source {
   font-size: 0.9rem;
 }
+/* Tables read in whole columns: on a narrow screen the table keeps a readable
+   width and scrolls in its .ss-scroll box (the kit's pattern for wide tables)
+   instead of auto layout squeezing one column into an unreadable sliver. */
+table.ss-table {
+  min-inline-size: 40rem;
+}
 
 /* Contact page: the form is the page's instrument. */
 .contact-block {

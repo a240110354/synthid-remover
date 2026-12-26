@@ -52,6 +52,73 @@ function ReportFigure({ ui }: { ui: ReturnType<typeof uiStringsFor> }) {
   );
 }
 
+/** One code-drawn figure per check step: the part of the file that step looks at. */
+function StepFigure({ index }: { index: number }) {
+  return (
+    <svg viewBox="0 0 120 76" width="120" height="76" aria-hidden="true" focusable="false">
+      {index === 0 ? (
+        <>
+          {/* the image added to the checker, its corner region outlined */}
+          <rect x="14" y="14" width="92" height="48" rx="4" className="fig-line" />
+          <path d="M78 46v-12h12" className="bracket-line" />
+          <path d="M40 44 60 30" className="fig-brush" />
+        </>
+      ) : null}
+      {index === 1 ? (
+        <>
+          {/* the visible layer: the corner mark the bracket closes over */}
+          <rect x="14" y="14" width="92" height="48" rx="4" className="fig-line" />
+          <circle cx="86" cy="46" r="6" className="fig-mark" />
+          <path d="M102 30v30a8 8 0 0 1-8 8H64" className="bracket-line" />
+        </>
+      ) : null}
+      {index === 2 ? (
+        <>
+          {/* the metadata strip under the pixels: C2PA, EXIF, XMP fields */}
+          <rect x="14" y="12" width="92" height="28" rx="4" className="fig-line" />
+          <path d="M24 52h58M24 62h80" className="fig-dash" />
+          <path d="M24 26h44" className="fig-flat" />
+        </>
+      ) : null}
+      {index === 3 ? (
+        <>
+          {/* the pixel layer sent to the detector: the signal and its ghost */}
+          <rect x="14" y="12" width="92" height="28" rx="4" className="fig-line" />
+          <path d="M20 62c10 0 14-12 24-12s14 12 24 12 14-12 24-12" className="fig-wave" />
+          <path d="M20 34c12 0 16-8 28-8" className="fig-wave-ghost" />
+        </>
+      ) : null}
+      {index === 4 ? (
+        <>
+          {/* the dated record kept with the file */}
+          <path d="M34 8h36l16 16v44a4 4 0 0 1-4 4H34a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4Z" className="fig-line" />
+          <path d="M70 8v16h16" className="fig-line" />
+          <path d="M42 36h36M42 48h36M42 60h22" className="fig-dash" />
+        </>
+      ) : null}
+    </svg>
+  );
+}
+
+/** The five steps as rows: figure first, then the step's own words. */
+function CheckStepRows({ steps }: { steps: { title: string; body: string }[] }) {
+  return (
+    <ol className="ss-steps">
+      {steps.map((step, index) => (
+        <li key={step.title} className="ss-step">
+          <span className="ss-step-figure">
+            <StepFigure index={index} />
+          </span>
+          <div className="ss-step-text">
+            <h3>{step.title}</h3>
+            <p>{inline(step.body)}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 export default function CheckPage({ content, config }: { content: PageContent; config: SiteConfig }) {
   const ui = uiStringsFor(config.language);
   const sections = (content.sections ?? []) as SectionLike[];
@@ -118,7 +185,7 @@ export default function CheckPage({ content, config }: { content: PageContent; c
     if (section.steps?.length) {
       return (
         <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
-          <Points ordered items={section.steps.map((s) => ({ title: s.title, text: s.body }))} />
+          <CheckStepRows steps={section.steps} />
         </Section>
       );
     }

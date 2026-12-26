@@ -123,6 +123,7 @@ export default function InspectTool({ ui }: { ui: UiStrings }) {
               <input
                 ref={inputRef}
                 type="file"
+                data-tool-input="file"
                 accept="image/png,image/jpeg,image/webp,image/gif"
                 className="ss-file-input"
                 onChange={(event) => {
@@ -145,6 +146,7 @@ export default function InspectTool({ ui }: { ui: UiStrings }) {
           </Dropzone>
 
           <PrimaryAction
+            data-tool-primary=""
             aria-disabled={!ready || undefined}
             aria-busy={working || undefined}
             onClick={primary}

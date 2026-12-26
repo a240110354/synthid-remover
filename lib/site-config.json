@@ -1155,15 +1155,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in",
-      "live_payment_keys"
-    ],
-    "reviewPricing": true
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1421,5 +1412,14 @@
       ]
     }
   ],
-  "footerNote": "Synthid Remover is an independent site run by its owner, not affiliated with, endorsed by or sponsored by Google. Cleanup is best effort: no output can promise that a given checker stops reading a file."
+  "footerNote": "Synthid Remover is an independent site run by its owner, not affiliated with, endorsed by or sponsored by Google. Cleanup is best effort: no output can promise that a given checker stops reading a file.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "live_payment_keys"
+    ],
+    "reviewPricing": true
+  }
 }
