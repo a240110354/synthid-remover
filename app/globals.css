@@ -383,9 +383,17 @@ button.ss-secondary:active {
 }
 /* Tables read in whole columns: on a narrow screen the table keeps a readable
    width and scrolls in its .ss-scroll box (the kit's pattern for wide tables)
-   instead of auto layout squeezing one column into an unreadable sliver. */
-table.ss-table {
+   instead of auto layout squeezing one column into an unreadable sliver.
+   .ss-scroll > table.ss-table out-specifies the kit's `.ss-scroll > table`
+   so the 40rem floor wins whichever chunk loads last; the nowrap on the
+   label headers keeps every label on one line, so the column takes its
+   real width and the scroll box carries the rest on narrow screens. */
+.ss-scroll > table.ss-table {
   min-inline-size: 40rem;
+}
+table.ss-table thead th,
+table.ss-table tbody th {
+  white-space: nowrap;
 }
 
 /* Contact page: the form is the page's instrument. */
