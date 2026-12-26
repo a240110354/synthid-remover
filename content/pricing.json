@@ -1,0 +1,215 @@
+{
+  "title": "Synthid Remover Pricing: Free, Pro and Studio Plans",
+  "description": "See what Synthid Remover gives free and what Pro and Studio add: monthly volumes, batch work and bigger files. Start with a single file at no cost.",
+  "h1": "Synthid Remover pricing",
+  "heroText": "Synthid Remover is for people who handle AI-generated images and videos week after week and want the watermark and metadata work done in one pass. The plans below match the volume you work at.",
+  "ctas": [
+    {
+      "label": "Clean an image free",
+      "href": "/",
+      "primary": false
+    },
+    {
+      "label": "Start Pro",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "Start Pro yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro-yearly",
+      "provider": "stripe"
+    },
+    {
+      "label": "Start Studio",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio",
+      "provider": "stripe"
+    },
+    {
+      "label": "Start Studio yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio-yearly",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Pick by how much work you bring to the tool each month. Secure checkout on every paid plan.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "At $0: clean one AI image or video, or inspect an image, one file at a time in your browser, with no account. [Check an image for SynthID and metadata](/check-for-synthid/) before you clean it."
+        },
+        {
+          "title": "Pro",
+          "body": "For one person with steady cleanup work. Intro offer: $1 for your first month (new customers), then $9/month. Offer ends 28 February 2027."
+        },
+        {
+          "title": "Pro (yearly)",
+          "body": "For year-round work on one desk: $7 a month, billed $84 yearly, save 22%."
+        },
+        {
+          "title": "Studio",
+          "body": "For a studio clearing files in bulk: $19 a month, billed monthly."
+        },
+        {
+          "title": "Studio (yearly)",
+          "body": "For a studio with work every week of the year: $14 a month, billed $168 yearly, save 26%."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "How the plans differ",
+      "body": "Both paid plans run the same cleanup and inspection; what changes is how much you can put through.",
+      "table": {
+        "caption": "What each paid plan gives you",
+        "columns": [
+          "Limit",
+          "Pro",
+          "Studio"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Cleanups per month",
+              "500",
+              "1,500"
+            ]
+          },
+          {
+            "cells": [
+              "Inspections per month",
+              "500",
+              "2,000"
+            ]
+          },
+          {
+            "cells": [
+              "Files per job",
+              "50",
+              "200"
+            ]
+          },
+          {
+            "cells": [
+              "Max image size",
+              "25 MB",
+              "50 MB"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Billing, cancelling and money back: the questions that come up before a first purchase and after a charge."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I cancel a paid plan at any time?",
+      "answer": "Yes. Cancel before the next charge and the plan runs to the end of the period you paid for. Nothing more is charged after that. To cancel, write through the [contact form](/contact/)."
+    },
+    {
+      "question": "How do I get money back for a charge?",
+      "answer": "Start from the [refund policy](/refund/). It lists what to send and when a charge is refunded."
+    },
+    {
+      "question": "Does a yearly plan change what the tool does?",
+      "answer": "No. Yearly billing covers the same monthly volumes as the monthly plan and simply pays for twelve months up front."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Synthid Remover",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web",
+        "url": "https://site.example/",
+        "description": "A browser tool that cleans AI-generated images and videos and reports what a file carries.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0.00",
+            "priceCurrency": "USD",
+            "description": "One file at a time, in your browser."
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "9.00",
+            "priceCurrency": "USD",
+            "description": "$1 for your first month (new customers), then $9/month."
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro (yearly)",
+            "price": "84.00",
+            "priceCurrency": "USD",
+            "description": "Billed $84 yearly: $7 a month, save 22%."
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio",
+            "price": "19.00",
+            "priceCurrency": "USD",
+            "description": "Billed monthly."
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio (yearly)",
+            "price": "168.00",
+            "priceCurrency": "USD",
+            "description": "Billed $168 yearly: $14 a month, save 26%."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I cancel a paid plan at any time?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Cancel before the next charge and the plan runs to the end of the period you paid for. Nothing more is charged after that. To cancel, write through the contact form."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I get money back for a charge?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Start from the refund policy. It lists what to send and when a charge is refunded."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does a yearly plan change what the tool does?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Yearly billing covers the same monthly volumes as the monthly plan and simply pays for twelve months up front."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

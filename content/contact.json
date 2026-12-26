@@ -1,0 +1,57 @@
+{
+  "title": "Synthid Remover Contact: Results, Billing and Privacy",
+  "description": "Write to Synthid Remover about a result that looks wrong, a missing feature, a plan or billing question, or a privacy request. Here is what to include.",
+  "h1": "Contact Synthid Remover",
+  "heroText": "Synthid Remover is an independent site run by its owner, and this form is the way to reach them. Say what happened and what you expected.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Four kinds of message come through this form, and each one is read when it arrives.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "The corner logo stayed on, a C2PA tag is still readable, or the cleanup caused quality loss. Say what you put in, what you expected, and paste the audit checklist the cleanup returned."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Something your work needs that the tool does not do yet. One line on the job you were doing is enough to act on."
+        },
+        {
+          "title": "A plan or billing question",
+          "body": "Anything about a plan, a charge, or the first-month offer. Include the email you paid with and the charge date. Prices sit on the [pricing page](/pricing/); getting money back is on the [refund page](/refund/)."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Ask for a message or some data to be removed. Say which one you mean; the [privacy policy](/privacy/) explains what the site keeps."
+        }
+      ]
+    },
+    {
+      "id": "out-of-scope",
+      "title": "What this form cannot fix",
+      "body": "Three things sit outside this site and outside this form.",
+      "items": [
+        {
+          "title": "Verifying a SynthID layer",
+          "body": "This tool cannot confirm whether Google's SynthID watermark is present in a file. Google's own SynthID Detector is made for that."
+        },
+        {
+          "title": "Problems inside another product",
+          "body": "If the AI generator that made the file misbehaves, its own support is the one to ask."
+        },
+        {
+          "title": "Material you do not have rights to",
+          "body": "Taking marks off work that belongs to someone else is outside what this site helps with."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "Contact Synthid Remover",
+    "url": "https://site.example/contact/"
+  }
+}

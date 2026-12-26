@@ -1,0 +1,16 @@
+{
+  "available": [
+    "/images/example-report-file.png",
+    "/images/vision-manifest.json",
+    "/images/entities/cleanups-per-month.svg",
+    "/images/entities/inspections-per-month.svg",
+    "/images/entities/files-per-job.svg",
+    "/images/entities/max-image-size.svg",
+    "/images/entities/trace-visible-watermark.svg",
+    "/images/entities/trace-c2pa.svg",
+    "/images/entities/trace-exif.svg",
+    "/images/entities/trace-xmp.svg",
+    "/images/entities/trace-synthid.svg"
+  ],
+  "missing": []
+}

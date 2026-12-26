@@ -1,0 +1,292 @@
+{
+  "title": "Synthid Remover: How to Check if an Image Has SynthID",
+  "description": "How to check if an image has SynthID: read the corner logo, C2PA and EXIF metadata in your browser, then confirm the pixel layer with the official detector.",
+  "h1": "Check an image for SynthID",
+  "heroText": "To check if an image has SynthID you need two readings. This page gives the first one from the file itself: the corner logo region, the C2PA record, and the EXIF metadata and XMP properties it carries. The second reading covers the pixel layer, and [Google's official SynthID Detector](https://synthid.com/) is where you get it. The check runs in your browser, free, and the file is not uploaded anywhere.",
+  "ctas": [
+    {
+      "label": "Check an image now",
+      "href": "/check-for-synthid/",
+      "primary": true
+    },
+    {
+      "label": "Clean an image after",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-a-check-reads",
+      "title": "What a check can read",
+      "body": "An AI generated image can carry several separate traces, and each one lives in a different part of the file. Some are readable anywhere; one is not.",
+      "table": {
+        "caption": "Traces in an AI generated image and what you can confirm",
+        "columns": [
+          "Trace",
+          "Where it sits",
+          "What you can confirm"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Visible watermark",
+              "pixels, in the bottom-right corner",
+              "Whether a logo-shaped mark sits in that corner region"
+            ],
+            "status": "working",
+            "recordKey": "trace-visible-watermark",
+            "evidenceRefs": [
+              "ev_032"
+            ],
+            "observedAt": "2026-12-25",
+            "sourceUrl": "https://nosynthid.com/"
+          },
+          {
+            "cells": [
+              "Content Credentials (C2PA)",
+              "a provenance container in the file",
+              "The origin and the edits it records for the content"
+            ],
+            "status": "working",
+            "recordKey": "trace-c2pa",
+            "evidenceRefs": [
+              "ev_032",
+              "ev_040"
+            ],
+            "observedAt": "2026-12-25",
+            "sourceUrl": "https://c2pa.org/"
+          },
+          {
+            "cells": [
+              "EXIF metadata",
+              "the file header",
+              "Any AI marker hidden in that header"
+            ],
+            "status": "working",
+            "recordKey": "trace-exif",
+            "evidenceRefs": [
+              "ev_031"
+            ],
+            "observedAt": "2026-12-25",
+            "sourceUrl": "https://removesynthid.io/"
+          },
+          {
+            "cells": [
+              "XMP properties",
+              "one of the provenance containers in the file",
+              "Which of those containers the file carries"
+            ],
+            "status": "working",
+            "recordKey": "trace-xmp",
+            "evidenceRefs": [
+              "ev_032"
+            ],
+            "observedAt": "2026-12-25",
+            "sourceUrl": "https://nosynthid.com/"
+          },
+          {
+            "cells": [
+              "SynthID watermark",
+              "embedded directly in the image",
+              "Nothing in a browser; Google's own detector reads that layer"
+            ],
+            "status": "working",
+            "recordKey": "trace-synthid",
+            "evidenceRefs": [
+              "ev_039"
+            ],
+            "observedAt": "2026-12-25",
+            "sourceUrl": "https://deepmind.google/technologies/synthid/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-25"
+      }
+    },
+    {
+      "id": "steps",
+      "title": "How to check an image",
+      "body": "Five short steps take you from a file on your desktop to a written answer you can keep. The first three run here.",
+      "steps": [
+        {
+          "title": "Add the image",
+          "body": "Open the checker above and add the image you want to read. The report starts from the file's own bytes, so what you read is what is actually there."
+        },
+        {
+          "title": "Read the visible layer",
+          "body": "The report says whether a visible watermark sits in the corner region and shows the exact area it examined, so you can look at those pixels yourself and judge the mark."
+        },
+        {
+          "title": "Read the metadata",
+          "body": "Every C2PA claim, EXIF field and XMP property present in the file is listed with its value: the generator named in the record, the export time, the last tool that rewrote it."
+        },
+        {
+          "title": "Ask the pixel layer",
+          "body": "Add the same file to the SynthID Detector and write its answer next to this page's report. The detector answers for Google SynthID watermarks in particular, so note the wording it gives you."
+        },
+        {
+          "title": "Keep the record",
+          "body": "Save the report with the file and the date you ran it. Provenance questions from a client or a platform usually arrive later, and a dated record is what answers them."
+        }
+      ]
+    },
+    {
+      "id": "official-tools",
+      "title": "Official tools to confirm it",
+      "body": "Three public checks answer what a file's own bytes cannot, and none of them is run by this site.",
+      "items": [
+        {
+          "title": "Google's SynthID Detector",
+          "body": "Google DeepMind built the [SynthID Detector](https://synthid.com/) as the verification portal for the watermark it publishes. It checks images and video for a SynthID watermark from Google and its partners, so a file from another tool can come back with no finding."
+        },
+        {
+          "title": "The check inside Gemini, Search and Chrome",
+          "body": "The same watermark question can be asked in Gemini, Search and Chrome: upload the image in a chat and ask whether Google AI made or edited it. Handy when you are checking from a phone."
+        },
+        {
+          "title": "A Content Credentials verifier",
+          "body": "C2PA publishes [Content Credentials](https://c2pa.org/) as an open standard for the origin and edits of digital content. A verifier reads that signed record and shows its history to anyone who asks."
+        }
+      ]
+    },
+    {
+      "id": "example-report",
+      "title": "A report, end to end",
+      "body": "Here is the shape of a report, from a file like the ones most visitors bring in.",
+      "items": [
+        {
+          "title": "The file",
+          "body": "A 1536 × 1024 image exported from a chat assistant, downloaded once and not edited since."
+        },
+        {
+          "title": "What the report showed",
+          "body": "A visible watermark in the bottom corner, one C2PA claim naming the generator, and a single rewrite-software field in the EXIF data."
+        },
+        {
+          "title": "What the check settled",
+          "body": "The metadata reading named the generator straight away; the pixel layer went to the SynthID Detector for a second reading."
+        }
+      ]
+    },
+    {
+      "id": "why-check-first",
+      "title": "Why check before you clean",
+      "body": "Cleaning rewrites the file, so what was inside it is only readable until you clean it.",
+      "items": [
+        {
+          "title": "Know what you are removing",
+          "body": "The report tells you which traces a file actually carries. Cleaning a file that carries nothing adds a pass for no reason."
+        },
+        {
+          "title": "Answer a client's question",
+          "body": "Agencies and platforms ask what a file carried and when. A check run before cleanup answers that; a cleaned file alone cannot."
+        },
+        {
+          "title": "Clean only what needs it",
+          "body": "Some AI generated images carry nothing but the visible corner mark. When the report shows no metadata, taking off that mark is the whole job."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What a check cannot settle",
+      "body": "Synthid Remover is an independent site run by its owner. A check reads one file at one moment, and here is what it cannot decide for you.",
+      "items": [
+        {
+          "title": "It does not tell you who made the image",
+          "body": "A report describes traces, not authorship. Two files from the same tool can carry different traces, and a file with none can still be AI generated."
+        },
+        {
+          "title": "It is not an official verdict",
+          "body": "Nothing here is a certificate or a guarantee. Where a platform needs proof, its own process and the official tools decide."
+        },
+        {
+          "title": "Send corrections here",
+          "body": "If a report looks wrong, [write through the contact page](/contact/) with the input, the reading you got and the reading you expected."
+        }
+      ]
+    },
+    {
+      "id": "ready",
+      "title": "Ready to read your file?",
+      "body": "The checker sits at the top of this page whenever an image needs a second look before you deliver it."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need an account or a payment to run a check?",
+      "answer": "No. The check runs in your browser and reports back while the file is open, with nothing to sign up for. When you need checks in volume, the [paid plans](/pricing/) raise the monthly allowance."
+    },
+    {
+      "question": "Can I check a whole folder of images at once?",
+      "answer": "The free check reads one image at a time. Dozens of files a week belong on the paid plans, which add batch processing."
+    },
+    {
+      "question": "What does an empty report mean?",
+      "answer": "It means this file carries no readable trace: no corner mark in the corner region, no C2PA record, and no metadata fields worth naming."
+    },
+    {
+      "question": "Can I check a video file?",
+      "answer": "This page reads image files. Clips are handled by the cleaner on the home page, where the paid plans set how long a clip can be."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Check an image for SynthID",
+        "description": "How to check if an image has SynthID: read the corner logo, C2PA and EXIF metadata in your browser, then confirm the pixel layer with the official detector.",
+        "author": {
+          "@type": "Organization",
+          "name": "Synthid Remover"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Synthid Remover"
+        },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://site.example/check-for-synthid/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I need an account or a payment to run a check?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The check runs in your browser and reports back while the file is open, with nothing to sign up for. When you need checks in volume, the paid plans raise the monthly allowance."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I check a whole folder of images at once?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The free check reads one image at a time. Dozens of files a week belong on the paid plans, which add batch processing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does an empty report mean?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It means this file carries no readable trace: no corner mark in the corner region, no C2PA record, and no metadata fields worth naming."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I check a video file?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "This page reads image files. Clips are handled by the cleaner on the home page, where the paid plans set how long a clip can be."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

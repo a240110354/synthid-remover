@@ -1,0 +1,74 @@
+{
+  "title": "Synthid Remover Terms of Use",
+  "description": "The terms for using Synthid Remover: what the browser tool does and does not promise, accounts and billing, acceptable use, and how to reach the owner.",
+  "h1": "Terms of use for Synthid Remover",
+  "heroText": "These terms cover the browser tool at Synthid Remover and the paid plans behind it. Using the site means accepting them.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "the-service",
+      "title": "What the tool does",
+      "body": "Synthid Remover works on one AI-generated image or video at a time, inside your browser. What follows is what the cleanup does to the file, and where it stops.",
+      "items": [
+        {
+          "title": "The corner logo and video watermark",
+          "body": "The visible mark some generators place on AI output, sitting in a corner of the frame for the whole clip."
+        },
+        {
+          "title": "C2PA provenance metadata",
+          "body": "The provenance tags (C2PA, plus EXIF and XMP) that record where a file came from. The cleanup takes them out of the copy you save."
+        },
+        {
+          "title": "What comes back",
+          "body": "The cleaned file at the original's quality, and an audit checklist listing what the tool found and changed."
+        },
+        {
+          "title": "What it cannot promise",
+          "body": "The SynthID pass is best-effort, and a SynthID layer cannot be checked here at all. Google's SynthID Detector is made for that."
+        }
+      ]
+    },
+    {
+      "id": "accounts-and-billing",
+      "title": "Accounts and billing",
+      "body": "Paid plans are Pro and Studio, on a monthly or yearly period. Prices and what each plan gives sit on the [pricing page](/pricing/).",
+      "items": [
+        {
+          "title": "Renewal",
+          "body": "A plan renews at the period you bought until you cancel. Cancelling stops the next charge and the plan runs to the end of the paid period."
+        },
+        {
+          "title": "Refunds",
+          "body": "Billing mistakes and plans that fail to deliver are refunded. The steps sit on the [refund page](/refund/)."
+        }
+      ]
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Clean and inspect files you have the right to work on. The tool is not for taking marks off material that belongs to someone else."
+    },
+    {
+      "id": "independence",
+      "title": "Independent of Google",
+      "body": "Synthid Remover is an independent site run by its owner. It is not affiliated with, endorsed by, or sponsored by Google; SynthID and the SynthID Detector are Google's own, named here to say what this site works on."
+    },
+    {
+      "id": "liability-and-changes",
+      "title": "Liability and changes",
+      "body": "Liability under these terms is limited to what you paid for the plan in the period a claim refers to. These terms change from time to time, and the version on this page is the one that applies.",
+      "items": [
+        {
+          "title": "Questions",
+          "body": "Anything unclear in these terms, ask through the [contact form](/contact/) before you rely on it."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Synthid Remover Terms of Use",
+    "url": "https://site.example/terms/"
+  }
+}

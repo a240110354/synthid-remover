@@ -1,0 +1,137 @@
+{
+  "title": "Synthid Remover: Clean AI Watermarks & Metadata Free Online",
+  "description": "Free synthid remover in your browser: clean the corner logo, strip C2PA, EXIF and XMP tags, and download the original-quality file with an itemized audit list.",
+  "h1": "Synthid Remover",
+  "heroText": "Synthid Remover is a watermark removal tool for AI generated images, and every step runs in your browser. Drop one file in and it removes the visible watermark in the corner, strips the C2PA and EXIF metadata (the notes that record where the file came from), and makes a pass at the SynthID watermark signal. You download the original-quality file with an itemized audit list. 30 cleanups a month are free with no account, and the file never leaves your device. [Video files and batch processing sit on the paid plans](/pricing/).",
+  "ctas": [
+    {
+      "label": "Clean an image now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Check an image for SynthID",
+      "href": "/check-for-synthid/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How the cleanup works",
+      "body": "Three passes run while the file is open in your browser. Each pass targets a different place a generator leaves its mark.",
+      "steps": [
+        {
+          "title": "Take off the visible mark",
+          "body": "The corner logo an AI image tool stamps into the pixels is found and painted out, so the delivered frame reads clean at full size."
+        },
+        {
+          "title": "Strip the provenance metadata",
+          "body": "The C2PA record, the EXIF metadata and the XMP properties are read out and removed; that is the metadata where a generator or an editor records where the file came from. [Content Credentials](https://c2pa.org/) is the open standard behind the C2PA record."
+        },
+        {
+          "title": "Weaken the SynthID watermark signal",
+          "body": "The SynthID watermark is written into the pixels and [built to survive crops, filters and lossy compression](https://deepmind.google/technologies/synthid/). This pass reworks those pixels, and the audit list records exactly what changed."
+        },
+        {
+          "title": "Get the itemized audit list",
+          "body": "The audit checklist names every trace the tool found and what was done to each one, so you know what the delivered file carries before you send it."
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "What this tool does not promise",
+      "body": "Cleanup is honest about its edges. These are the limits worth knowing before you rely on a result.",
+      "items": [
+        {
+          "title": "No guarantees",
+          "body": "Watermark removal here is best effort. No output can promise that a given checker stops reading the file, and detection methods change over time."
+        },
+        {
+          "title": "Your files, your duty",
+          "body": "Process only files you own or are allowed to modify. Cleaning does not change how an image was made, so keep any AI generated disclosure a client or platform requires."
+        },
+        {
+          "title": "What is out of scope",
+          "body": "Sound files are not handled, and very large images can strain older phones and browsers. The [privacy page](/privacy/) lists exactly what the site touches."
+        },
+        {
+          "title": "Who runs this site",
+          "body": "Synthid Remover is an independent site run by its owner."
+        }
+      ]
+    },
+    {
+      "id": "ready",
+      "title": "Ready to clean a file?",
+      "body": "The cleaner sits at the top of this page whenever a file needs one last pass before delivery."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What happens to the file after I download it?",
+      "answer": "The cleaned file is written fresh without the tags that were stripped. Edit it in another tool and that tool's metadata goes into the copy again, so keep your original somewhere separate."
+    },
+    {
+      "question": "Does it work on images from any AI image tool?",
+      "answer": "The tool reads the file, not the name of the generator: it looks for the visible corner mark and the metadata that generators leave behind. The audit list reports what that particular file carried."
+    },
+    {
+      "question": "A result looks wrong. What should I send?",
+      "answer": "Write through the [contact page](/contact/) with the input you used, the result you got and the result you expected. That is enough to reproduce the run and look at what happened."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Synthid Remover",
+        "url": "https://site.example/",
+        "description": "A watermark removal tool for AI generated images that runs in your browser: it removes the visible corner mark, strips C2PA and EXIF metadata, and makes a pass at the SynthID watermark signal, returning the original-quality file with an itemized audit list.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any modern browser",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Synthid Remover"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "30 cleanups a month free"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What happens to the file after I download it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The cleaned file is written fresh without the tags that were stripped. Edit it in another tool and that tool's metadata goes into the copy again, so keep your original somewhere separate."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work on images from any AI image tool?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The tool reads the file, not the name of the generator: it looks for the visible corner mark and the metadata that generators leave behind. The audit list reports what that particular file carried."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "A result looks wrong. What should I send?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Write through the contact page with the input you used, the result you got and the result you expected. That is enough to reproduce the run and look at what happened."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

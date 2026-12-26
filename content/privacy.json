@@ -1,0 +1,49 @@
+{
+  "title": "Synthid Remover Privacy: Files, Messages and Data",
+  "description": "What Synthid Remover keeps and what it never receives: files you clean stay in your browser, messages stay with the owner, payments go to the payment provider.",
+  "h1": "Privacy at Synthid Remover",
+  "heroText": "The short version: the files you clean or inspect never leave your device, and this site keeps only what it needs to answer you and to bill a paid plan.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "files-you-clean",
+      "title": "Files you clean",
+      "body": "Cleanup and inspection run inside your browser, so the images and videos you work on never reach this site. Nothing you clean is kept anywhere."
+    },
+    {
+      "id": "what-this-site-keeps",
+      "title": "What this site keeps",
+      "body": "Synthid Remover is an independent site run by its owner. Three kinds of record are kept, and only as long as they are useful.",
+      "items": [
+        {
+          "title": "Messages from the contact form",
+          "body": "Your message and whatever address you leave with it, so the owner can answer and follow up."
+        },
+        {
+          "title": "Account and billing records",
+          "body": "For a paid plan: the email you sign in with, and the record of your plan and charges. The [terms of use](/terms/) cover how billing works."
+        },
+        {
+          "title": "Payment details",
+          "body": "Card numbers go to the payment provider at checkout and never sit on this site."
+        }
+      ]
+    },
+    {
+      "id": "deleting-your-data",
+      "title": "Deleting your data",
+      "body": "Ask through the [contact form](/contact/) to have a message or a record deleted, and say which one you mean. What cookies the site uses is set out on the [cookies page](/cookies/)."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Synthid Remover Privacy: Files, Messages and Data",
+    "url": "https://site.example/privacy/"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Synthid Remover",
+  "short_name": "Synthid Remover",
+  "description": "Remove SynthID signals, corner logos and C2PA metadata from AI-generated images and video in your browser. See a before/after and an itemized audit list.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#e3e7e0",
+  "theme_color": "#e3e7e0",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

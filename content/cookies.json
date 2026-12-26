@@ -1,0 +1,44 @@
+{
+  "title": "Synthid Remover Cookies: What This Site Sets",
+  "description": "Which cookies Synthid Remover sets, what the payment provider sets at checkout, and how to manage or clear cookies in your own browser.",
+  "h1": "Cookies on Synthid Remover",
+  "heroText": "This site sets as few cookies as it can. Here is what they do and how to clear them in your own browser.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cookies-this-site-sets",
+      "title": "Cookies this site sets",
+      "body": "The site sets cookies in three situations and nowhere else.",
+      "items": [
+        {
+          "title": "Sign-in session",
+          "body": "A session cookie keeps your signed-in plan active while you use the site. Clear it and the site treats you as signed out."
+        },
+        {
+          "title": "Checkout cookies",
+          "body": "The payment provider sets its own cookies when you pay, to carry the checkout through."
+        },
+        {
+          "title": "Cleaning a file",
+          "body": "Cleaning or inspecting a file sets no cookie at all; the work runs in your browser."
+        }
+      ]
+    },
+    {
+      "id": "other-sites",
+      "title": "Other sites",
+      "body": "Links to other sites, Google's SynthID Detector among them, open pages with their own cookie policies. This page covers Synthid Remover only."
+    },
+    {
+      "id": "managing-cookies",
+      "title": "Managing cookies",
+      "body": "Your browser can block or delete cookies whenever you like; blocking the session cookie just means a paid plan cannot stay signed in. What the site keeps outside cookies is covered by the [privacy policy](/privacy/), and questions go through the [contact form](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Synthid Remover Cookies: What This Site Sets",
+    "url": "https://site.example/cookies/"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-25T22:52:54.557Z",
+  "assets": {
+    "/images/example-report-file.png": {
+      "path": "/images/example-report-file.png",
+      "width": 1322,
+      "height": 1300,
+      "orientation": "square",
+      "dominantColors": [],
+      "contentDescription": "A bright, high-ceiling living room with sheer white curtains, pendant glass bulbs, a white corduroy armchair with pillows, sofa, coffee table with pineapple decor, plant, and shelving.",
+      "subjectTags": [
+        "interior",
+        "living-room",
+        "curtains",
+        "white",
+        "pendant-lights",
+        "furniture"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "atmospheric-background",
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-25T22:52:54.557Z",
+      "sourceEtag": "41aff370d5c72c3fe36c2f6b83bb9372"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-25T22:52:54.557Z"
+  }
+}

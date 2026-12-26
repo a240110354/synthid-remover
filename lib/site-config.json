@@ -1,0 +1,1425 @@
+{
+  "title": "Synthid Remover: Clean AI Watermarks & Metadata Free Online",
+  "description": "Remove SynthID signals, corner logos and C2PA metadata from AI-generated images and video in your browser. See a before/after and an itemized audit list.",
+  "brandName": "Synthid Remover",
+  "domain": "synthid-remover.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Synthid Remover: Clean AI Watermarks & Metadata Free Online",
+      "description": "Free synthid remover in your browser: clean the corner logo, strip C2PA, EXIF and XMP tags, and download the original-quality file with an itemized audit list.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Synthid Remover",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "54d581c5aae385ab4f9ec1a3aceac3c536ca633511ce46a9a2bf025c3e0a0afc",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:18e59787e63bf4a8840ca544d11372c770513a3ea037e080a8cafbaa68c8f29b",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Synthid Remover Pricing: Free, Pro and Studio Plans",
+      "description": "See what Synthid Remover gives free and what Pro and Studio add: monthly volumes, batch work and bigger files. Start with a single file at no cost.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "673edc25b33cea7cd28c8f50d88cb5a50dbe79175fa46eecf52cb7863fe37f02",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:2d1a389135ac6a62a105be13ff5631c82b8989a804e8db6ccea003d7e77a6190",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/check-for-synthid/",
+      "contentKey": "check_for_synthid",
+      "title": "Synthid Remover: How to Check if an Image Has SynthID",
+      "description": "How to check if an image has SynthID: read the corner logo, C2PA and EXIF metadata in your browser, then confirm the pixel layer with the official detector.",
+      "index": true,
+      "canonical": "/check-for-synthid/",
+      "navLabel": "Check for SynthID",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/check-for-synthid/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "4652b5c3758c1b2145e6c78611a3cd8aca1eb6e789bed98109ff3e6aa39e245d",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:a079957d44ae3f0ecff4c910d755d5df640569217c6b2db94e4bd7de08c0990e",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Synthid Remover Contact: Results, Billing and Privacy",
+      "description": "Write to Synthid Remover about a result that looks wrong, a missing feature, a plan or billing question, or a privacy request. Here is what to include.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Synthid Remover Contact: Results, Billing and Privacy",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "8c8d36a496550779ce06408c24d06607f306f2d9d02d8486d5a146c5509c89cb",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:a420236ae4da203b8785f4201fcef499bbce341d825fbf41629f9420537af13c",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Synthid Remover Privacy: Files, Messages and Data",
+      "description": "What Synthid Remover keeps and what it never receives: files you clean stay in your browser, messages stay with the owner, payments go to the payment provider.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Synthid Remover Privacy: Files, Messages and Data",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "9f4aa5947aa91be7e795213c2e3c123fade053a307f6b388e42758e5391d5245",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:65a99dfc838ac5aa0e2c245b360e1ac89b645c49449ff338800add93cd2f840e",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Synthid Remover Terms of Use",
+      "description": "The terms for using Synthid Remover: what the browser tool does and does not promise, accounts and billing, acceptable use, and how to reach the owner.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Synthid Remover Terms of Use",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "1c455d22352481186e7503251b520c25814a580e7870adf04b3582f23eaf2dc0",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:7ea28932d79b8486621b9058e1422ea05b69264eb2dc4fb393b8b67f4ec23a03",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Synthid Remover Cookies: What This Site Sets",
+      "description": "Which cookies Synthid Remover sets, what the payment provider sets at checkout, and how to manage or clear cookies in your own browser.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Synthid Remover Cookies: What This Site Sets",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "24df3f19b7b7d1526f55cf4c13761fb8328f20351ddc822f5048544fb8bb9539",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:3f84f4c5bf98134acbe351169144220e227f79dca1309c2310bae5c574cfe339",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Synthid Remover Refunds and Cancellation",
+      "description": "How refunds and cancellation work at Synthid Remover: when a charge is refunded, how to cancel a paid plan, and what happens to the rest of your period.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Synthid Remover Refunds and Cancellation",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "b49bbaa36972e395464da5b41eb940100cc59d3ba7dfe447cfc36cd97a02d01a",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:a77996c085922b268a9174d7c997e1112b31a117b6da0959e56f2563e0707b7c",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Synthid Remover",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    },
+    {
+      "label": "Check for SynthID",
+      "href": "/check-for-synthid/"
+    }
+  ],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+    "background": "#e3e7e0",
+    "surface": "#f4f6f0",
+    "text": "#17211f",
+    "accent": "#b0243f",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "heroComposition": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "dataDisplay": "",
+    "iconLanguage": "",
+    "sectionSequence": [
+      "tool",
+      "how-it-works",
+      "limitations",
+      "ready",
+      "faq"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "",
+      "",
+      ""
+    ],
+    "typeScale": 1.28,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#e3e7e0",
+      "surface": "#f4f6f0",
+      "text": "#17211f",
+      "accent": "#b0243f",
+      "secondary": "#12403c",
+      "gradient": {
+        "angle": 195,
+        "from": "#ddd0cd",
+        "to": "#d4adb0"
+      },
+      "font": "'Atkinson Hyperlegible', 'Helvetica Neue', Arial, sans-serif",
+      "headingFont": "'Zilla Slab', Georgia, serif"
+    },
+    "variantDefaults": {
+      "hero": "",
+      "tool": "",
+      "primaryButton": "",
+      "secondaryButton": "",
+      "uploadArea": "",
+      "textInput": "",
+      "select": "",
+      "slider": "",
+      "table": "",
+      "faq": "",
+      "notReadyPrimary": "",
+      "checkbox": ""
+    },
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 0.9,
+        "group": 1.15,
+        "section": 1.25
+      },
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1.15,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.6,
+        "distance": 0.8,
+        "ease": "cubic-bezier(0.2,0,0,1)"
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "What your file still carries.",
+      "lede": "Drop one image in: Synthid Remover cleans its corner mark and metadata in your browser and hands back the file with an itemized list."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav",
+          "variant": "一行页眉：标记与站名在左，三个链接成组，主动作在最右"
+        },
+        {
+          "type": "hero",
+          "variant": "只有一行工具名，压在深浓绿场色上，紧随其后就是工作台，无徽章行、无图片",
+          "emphasis": "lead"
+        },
+        {
+          "type": "tool",
+          "variant": "检验白卡工作台：左侧投放区（Choose image or video、Clear），右侧报告栏（三层逐项清单，状态字三",
+          "label": "清理与读出工作台",
+          "capability": "clean-file",
+          "motion": "三层逐行落位：每读完一层落一行，行从 8px 下方淡入，200ms ease-out"
+        },
+        {
+          "type": "timeline",
+          "variant": "三层扫描阶梯（四拍）：每拍一行，左侧是代码绘制的该层剖面小图，右侧标题与一句话；前三拍行尾是状态字（removed、re",
+          "source": "how-it-works",
+          "motion": "工作时红铅笔括号逐拍下移，prefers-reduced-motion 下直接停在当前拍"
+        },
+        {
+          "type": "cards",
+          "variant": "四条诚实边界，两列排布，无图标、无边框描边；No guarantees 一条用正文强调，不加底色",
+          "source": "limitations"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "收尾标题与一句引导",
+                  "source": "ready",
+                  "emphasis": "lead"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "actions",
+                  "variant": "一个动作，用工具自己的动词 Clean a file now，指向本页 #tool",
+                  "source": "ready"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "faq",
+          "variant": "问题打开见答案，全站一种样式"
+        },
+        {
+          "type": "footer",
+          "variant": "深浓绿页脚：三组链接与一行独立性声明"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "同首页页眉"
+          },
+          {
+            "type": "hero",
+            "variant": "h1 与一句结果导向导语，月付/年付切换紧随其后，无其他横幅",
+            "emphasis": "lead"
+          },
+          {
+            "type": "cards",
+            "variant": "三张套餐卡并排（Free / Pro / Studio），切换在卡片区顶端；Pro 为推荐档：强调边加全页唯一实心按钮，",
+            "source": "plans",
+            "motion": "切换计费周期时价格、周期标签与结账按钮一起换，120ms 淡入，reduced-motion 下直接替换"
+          },
+          {
+            "type": "table",
+            "variant": "两列对比表，Pro 列淡底，行按小组分题；表下一行支付标识，不做额外横幅",
+            "source": "comparison",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "faq",
+            "variant": "折叠问答，全站一种样式，含退款与取消的直接链接",
+            "source": "faq"
+          },
+          {
+            "type": "footer",
+            "variant": "同首页页脚"
+          }
+        ]
+      }
+    },
+    "/check-for-synthid/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "同首页页眉"
+          },
+          {
+            "type": "hero",
+            "variant": "一行标题与短引言，工具紧随其后",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "预设为读出的检查台：同一张检验白卡，主按钮写 Check this image，占位与示例说这个变体（一张导出的室内图）",
+            "capability": "inspect-image",
+            "motion": "三层逐行落位"
+          },
+          {
+            "type": "table",
+            "variant": "五层痕迹表：痕迹 / 所在 / 能确认什么，能确认一列如实写浏览器能与不能读到的",
+            "source": "what-a-check-reads",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "steps",
+            "variant": "五步纯数字走读，序号与正文同字号，无 01 填充",
+            "source": "steps"
+          },
+          {
+            "type": "cards",
+            "variant": "三个外部核对入口，每个一行标题、一句话、一个外链，链接新标签打开并标注出处",
+            "source": "official-tools"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "示例报告三段：文件 / 报告读到什么 / 检查确认了什么",
+                    "source": "example-report"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "示例文件图，通栏置于本栏，右下角由页面代码画上红铅笔角标括号，配一行说明",
+                    "source": "example-report",
+                    "label": "示例报告检查的那张图"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "三条理由，句首小标题，无图标",
+                    "source": "why-check-first"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "三条限制，无法验证那条略强调",
+                    "source": "limits"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "variant": "收尾：Ready to read your file? 与一个动作 Check an image now，指向本页 #t",
+            "source": "ready"
+          },
+          {
+            "type": "faq",
+            "variant": "同首页问答样式"
+          },
+          {
+            "type": "footer",
+            "variant": "同首页页脚"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "同首页页眉"
+          },
+          {
+            "type": "hero",
+            "variant": "h1 与一句说明：写什么、多久回",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "form",
+                    "variant": "工作消息表单：主题选择、邮箱、消息框、一个发送按钮与状态行；按钮未就绪时写 Pick a topic first",
+                    "label": "给站长发消息",
+                    "capability": "contact-message",
+                    "children": [
+                      {
+                        "type": "select",
+                        "label": "What is this about?",
+                        "name": "topic",
+                        "required": true,
+                        "options": [
+                          "A result that looks wrong",
+                          "A missing feature",
+                          "Plans and billing",
+                          "A privacy request",
+                          "Something else"
+                        ]
+                      },
+                      {
+                        "type": "input",
+                        "label": "Your email",
+                        "name": "email",
+                        "placeholder": "you@example.com",
+                        "required": true,
+                        "inputType": "email"
+                      },
+                      {
+                        "type": "textarea",
+                        "label": "Your message",
+                        "name": "message",
+                        "placeholder": "What happened, and what would you like us to do?",
+                        "required": true
+                      }
+                    ]
+                  },
+                  {
+                    "type": "toast",
+                    "variant": "inline status region",
+                    "label": "Message sent, we reply within 2 business days"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "写什么、多久回，短句列表",
+                    "source": "what-to-write"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "variant": "不受理什么，一段短文",
+            "source": "out-of-scope"
+          },
+          {
+            "type": "footer",
+            "variant": "同首页页脚"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "同首页页眉"
+          },
+          {
+            "type": "hero",
+            "variant": "h1 与一句导语",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "variant": "阅读栏，85-90 字符一行",
+            "source": "files-you-clean"
+          },
+          {
+            "type": "prose",
+            "variant": "阅读栏",
+            "source": "what-this-site-keeps"
+          },
+          {
+            "type": "prose",
+            "variant": "阅读栏",
+            "source": "deleting-your-data"
+          },
+          {
+            "type": "footer",
+            "variant": "同首页页脚"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "同首页页眉"
+          },
+          {
+            "type": "hero",
+            "variant": "h1 与一句导语",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "variant": "阅读栏",
+            "source": "the-service"
+          },
+          {
+            "type": "prose",
+            "variant": "阅读栏",
+            "source": "accounts-and-billing"
+          },
+          {
+            "type": "prose",
+            "variant": "阅读栏",
+            "source": "acceptable-use"
+          },
+          {
+            "type": "prose",
+            "variant": "阅读栏",
+            "source": "independence"
+          },
+          {
+            "type": "prose",
+            "variant": "阅读栏",
+            "source": "liability-and-changes"
+          },
+          {
+            "type": "footer",
+            "variant": "同首页页脚"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "同首页页眉"
+          },
+          {
+            "type": "hero",
+            "variant": "h1 与一句导语",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "variant": "阅读栏",
+            "source": "cookies-this-site-sets"
+          },
+          {
+            "type": "prose",
+            "variant": "阅读栏",
+            "source": "other-sites"
+          },
+          {
+            "type": "prose",
+            "variant": "阅读栏",
+            "source": "managing-cookies"
+          },
+          {
+            "type": "footer",
+            "variant": "同首页页脚"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "同首页页眉"
+          },
+          {
+            "type": "hero",
+            "variant": "h1 与一句导语",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "variant": "阅读栏",
+            "source": "when-a-charge-is-refunded"
+          },
+          {
+            "type": "prose",
+            "variant": "阅读栏，取消入口写清在哪里点",
+            "source": "cancelling-a-plan"
+          },
+          {
+            "type": "footer",
+            "variant": "同首页页脚"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "一行页眉：标记与站名在左，三个链接成组，主动作在最右"
+          },
+          {
+            "type": "hero",
+            "variant": "只有一行工具名，压在深浓绿场色上，紧随其后就是工作台，无徽章行、无图片",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "检验白卡工作台：左侧投放区（Choose image or video、Clear），右侧报告栏（三层逐项清单，状态字三",
+            "label": "清理与读出工作台",
+            "capability": "clean-file",
+            "motion": "三层逐行落位：每读完一层落一行，行从 8px 下方淡入，200ms ease-out"
+          },
+          {
+            "type": "timeline",
+            "variant": "三层扫描阶梯（四拍）：每拍一行，左侧是代码绘制的该层剖面小图，右侧标题与一句话；前三拍行尾是状态字（removed、re",
+            "source": "how-it-works",
+            "motion": "工作时红铅笔括号逐拍下移，prefers-reduced-motion 下直接停在当前拍"
+          },
+          {
+            "type": "cards",
+            "variant": "四条诚实边界，两列排布，无图标、无边框描边；No guarantees 一条用正文强调，不加底色",
+            "source": "limitations"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "收尾标题与一句引导",
+                    "source": "ready",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "actions",
+                    "variant": "一个动作，用工具自己的动词 Clean a file now，指向本页 #tool",
+                    "source": "ready"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "variant": "问题打开见答案，全站一种样式"
+          },
+          {
+            "type": "footer",
+            "variant": "深浓绿页脚：三组链接与一行独立性声明"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [
+    {
+      "id": "contact-message",
+      "title": "Send a message to the site owner",
+      "summary": "把访客写的主题、邮箱与消息在浏览器里整理干净（去首尾空白、折叠重复空白、字数统计），再交给站点的消息通道送出，送出与否由表单状态行回报",
+      "operation": "text-transform",
+      "params": {
+        "pipeline": [
+          "trim",
+          "collapse-whitespace",
+          "count"
+        ],
+        "sourceInput": "message"
+      },
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "消息只送达站长的收件通道；文件与消息无关，本站不经手访客的文件",
+      "inputs": [
+        {
+          "id": "email",
+          "kind": "text",
+          "label": "Your email",
+          "required": true
+        },
+        {
+          "id": "message",
+          "kind": "text",
+          "label": "Your message",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "kind": "text",
+          "label": "Delivery status"
+        }
+      ],
+      "states": {
+        "idle": "表单就绪，按钮可按",
+        "working": "按钮显示 Sending… 并进入等待",
+        "success": "状态行写 Message sent, we reply within 2 business days",
+        "error": "状态行写 This message did not send. Try again, or email us directly",
+        "empty": "主题为空时按钮未就绪，标签写 Pick a topic first"
+      },
+      "validation": [
+        {
+          "id": "message-required",
+          "rule": "min_length 1",
+          "message": "Write a message so we can reply."
+        },
+        {
+          "id": "email-shape",
+          "rule": "email",
+          "message": "That email address does not look complete."
+        }
+      ],
+      "limits": {
+        "maxInputBytes": 26214400,
+        "notes": "消息最长 4000 字符；只发给站长的收件通道，不进任何其他用途"
+      },
+      "telemetry": [
+        "task-start",
+        "task-complete"
+      ]
+    }
+  ],
+  "toolSpecs": [
+    {
+      "id": "clean-file",
+      "title": "Clean one AI-generated image or video",
+      "jtbd": "Cleans one AI-generated image or video in the visitor's browser: removes the visible corner logo, strips C2PA/EXIF/XMP metadata, best-effort weakens the SynthID signal, and returns the original-quality file with an itemized audit list.",
+      "inputs": [
+        {
+          "id": "file",
+          "kind": "file",
+          "label": "Choose image or video",
+          "required": true
+        },
+        {
+          "id": "mark-repair-strength",
+          "kind": "number",
+          "label": "Mark repair strength"
+        },
+        {
+          "id": "signal-weakening-strength",
+          "kind": "number",
+          "label": "Signal weakening strength"
+        }
+      ],
+      "output": {
+        "label": "Cleaned file and itemized audit list",
+        "description": "The cleaned file is returned in the original format at the original pixel dimensions (an image is re-encoded without its metadata, a video is re-muxed without its metadata tracks), together with an it"
+      },
+      "acceptance": [
+        {
+          "id": "basic",
+          "given": {},
+          "expect": [
+            {
+              "kind": "json-has-fields",
+              "fields": [
+                "file",
+                "audit"
+              ]
+            },
+            {
+              "kind": "contains",
+              "value": "Strip the provenance metadata"
+            }
+          ],
+          "files": {
+            "file": {
+              "name": "sample.gif",
+              "mimeType": "image/gif",
+              "base64": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            }
+          }
+        },
+        {
+          "id": "audit-says-best-effort",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "best effort"
+            },
+            {
+              "kind": "not-contains",
+              "value": "guaranteed"
+            }
+          ],
+          "files": {
+            "file": {
+              "name": "sample.gif",
+              "mimeType": "image/gif",
+              "base64": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            }
+          }
+        },
+        {
+          "id": "returns-original-quality",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "original-quality"
+            },
+            {
+              "kind": "contains",
+              "value": "removed"
+            }
+          ],
+          "files": {
+            "file": {
+              "name": "sample.gif",
+              "mimeType": "image/gif",
+              "base64": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            }
+          }
+        },
+        {
+          "id": "refuses-an-unsupported-file",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "not supported"
+            }
+          ],
+          "files": {
+            "file": {
+              "name": "rows.csv",
+              "mimeType": "text/csv",
+              "base64": "YSxiCjEsMgo="
+            }
+          }
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "清理在访客自己的浏览器里用画布与 WebAssembly 完成，文件绝不上传；元数据剥离靠重新编码，信号层只做尽力而为的扰动，输出仍可能被平台判定为 AI。"
+    },
+    {
+      "id": "inspect-image",
+      "title": "Check an image for SynthID traces",
+      "jtbd": "Inspects one image in the visitor's browser and reports what is actually readable in it: visible corner-logo region, C2PA/EXIF/XMP metadata contents, and a SynthID layer marked unverifiable here with the official detector link.",
+      "inputs": [
+        {
+          "id": "file",
+          "kind": "file",
+          "label": "Choose an image",
+          "required": true
+        }
+      ],
+      "output": {
+        "label": "Image trace report",
+        "description": "An itemized reading returned as JSON: {\"report\": \"three rows, each ending in one status word\", \"layers\": [\"corner\", \"metadata\", \"synthid\"], \"detector_url\": \"https://synthid.com/\"}. Its three rows are"
+      },
+      "acceptance": [
+        {
+          "id": "basic",
+          "given": {},
+          "expect": [
+            {
+              "kind": "json-has-fields",
+              "fields": [
+                "report",
+                "layers",
+                "detector_url"
+              ]
+            },
+            {
+              "kind": "contains",
+              "value": "SynthID Detector"
+            }
+          ],
+          "files": {
+            "file": {
+              "name": "sample.gif",
+              "mimeType": "image/gif",
+              "base64": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            }
+          }
+        },
+        {
+          "id": "shows-the-corner-region-it-exami",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "bottom-right"
+            }
+          ],
+          "files": {
+            "file": {
+              "name": "sample.gif",
+              "mimeType": "image/gif",
+              "base64": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            }
+          }
+        },
+        {
+          "id": "marks-the-synthid-layer-unverifi",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "unverifiable"
+            },
+            {
+              "kind": "contains",
+              "value": "SynthID Detector"
+            }
+          ],
+          "files": {
+            "file": {
+              "name": "sample.gif",
+              "mimeType": "image/gif",
+              "base64": "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            }
+          }
+        },
+        {
+          "id": "refuses-a-file-that-is-not-an-im",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "not an image"
+            }
+          ],
+          "files": {
+            "file": {
+              "name": "rows.csv",
+              "mimeType": "text/csv",
+              "base64": "YSxiCjEsMgo="
+            }
+          }
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "文件在访客自己的浏览器里解码与读取，绝不上传；报告只由文件自己的字节得出，解析逻辑可加载开源库在本地运行。"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Cleans one AI-generated image or video in the visitor's browser: removes the visible corner logo, strips C2PA/EXIF/XMP metadata, best-effort weakens the SynthID signal, and returns the original-quality file with an itemized audit list.",
+      "Inspects one image in the visitor's browser and reports what is actually readable in it: visible corner-logo region, C2PA/EXIF/XMP metadata contents, and a SynthID layer marked unverifiable here with the official detector link."
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "live_payment_keys"
+    ],
+    "reviewPricing": true
+  },
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "7e89aa7b9c0679a3ac6dc41e4f83882d7bbbb9d642bbd426de1e7e48f9709a53",
+  "assetPlan": [
+    {
+      "path": "/images/example-report-file.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "A bright wide interior photograph of the kind an assistant exports, shown as the file the example report reads",
+      "source": "https://images.pexels.com/photos/29012619/pexels-photo-29012619.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/bright-modern-living-room-with-soft-white-interiors-29012619/",
+      "license": "pexels-license",
+      "attribution": "Beyza Kılıçdere via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/check-for-synthid/",
+      "sectionId": "example-report",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "",
+      "shape": "",
+      "caption": "The file in this example: one wide interior export, with the corner region the reader inspects marked at bottom-right."
+    },
+    {
+      "path": "/images/entities/cleanups-per-month.svg",
+      "subject": "Cleanups per month",
+      "purpose": "",
+      "alt": "Cleanups per month",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Cleanups per month",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/inspections-per-month.svg",
+      "subject": "Inspections per month",
+      "purpose": "",
+      "alt": "Inspections per month",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Inspections per month",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/files-per-job.svg",
+      "subject": "Files per job",
+      "purpose": "",
+      "alt": "Files per job",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Files per job",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/max-image-size.svg",
+      "subject": "Max image size",
+      "purpose": "",
+      "alt": "Max image size",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Max image size",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/trace-visible-watermark.svg",
+      "subject": "Visible watermark",
+      "purpose": "",
+      "alt": "Visible watermark",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "trace-visible-watermark",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/trace-c2pa.svg",
+      "subject": "Content Credentials (C2PA)",
+      "purpose": "",
+      "alt": "Content Credentials (C2PA)",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "trace-c2pa",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/trace-exif.svg",
+      "subject": "EXIF metadata",
+      "purpose": "",
+      "alt": "EXIF metadata",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "trace-exif",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/trace-xmp.svg",
+      "subject": "XMP properties",
+      "purpose": "",
+      "alt": "XMP properties",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "trace-xmp",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/trace-synthid.svg",
+      "subject": "SynthID watermark",
+      "purpose": "",
+      "alt": "SynthID watermark",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "trace-synthid",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": ":root{--background:#e3e7e0;--field:#12403c;--field-deep:#0d2f2c;--surface:#f4f6f0;--surface-alt:#e3e7e0;--text:#17211f;--on-field:#f7f5f1;--text-quiet:#4c5a54;--accent:#b0243f;--accent-deep:#8c1b31;--accent-soft:#d9b4bd;--on-accent:#f7f5f1;--line:#7d8c81;--line-soft:#b8c2b6;--radius:12px}html{background:var(--background)}body{background:var(--background);color:var(--text);font-family:\"Atkinson Hyperlegible\",\"Segoe UI\",Arial,sans-serif}h1,h2,h3,.ss-brand{font-family:\"Zilla Slab\",Georgia,serif;font-weight:600;letter-spacing:-0.01em}.ss-header{background:var(--field);color:var(--on-field)}.ss-header a{color:var(--on-field)}.ss-hero{background:var(--field);color:var(--on-field)}.ss-hero h1{color:var(--on-field)}.ss-hero-intro a{color:var(--on-field)}.ss-footer{background:var(--field-deep);color:var(--on-field)}.ss-footer a{color:var(--on-field)}.ss-tool{background:var(--surface);color:var(--text);border-radius:var(--radius)}.ss-tool a{color:var(--field)}.ss-drop{border:2px dashed var(--line);border-radius:8px;background:var(--surface)}.ss-drop--over{border-color:var(--accent);background:#f7eef0}.ss-drop-choose{display:inline-block;background:var(--accent);color:var(--on-accent);border-radius:8px;font-weight:700;cursor:pointer}.ss-drop-choose:hover{background:var(--accent-deep)}.ss-drop-choose:active{background:var(--accent-deep);transform:translateY(1px)}button.ss-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:8px;font-weight:700;font-family:inherit;cursor:pointer}button.ss-primary:hover{background:var(--accent-deep)}button.ss-primary:active{background:var(--accent-deep);transform:translateY(1px)}button.ss-primary[aria-disabled=\"true\"]{background:var(--accent-soft);color:#7c2333;cursor:not-allowed}button.ss-primary[aria-disabled=\"true\"]:hover{background:var(--accent-soft);transform:none}a.ss-secondary{color:var(--field);text-decoration:underline;text-underline-offset:3px}.ss-hero-intro a.ss-secondary{color:var(--on-field)}a.ss-secondary:hover{color:var(--accent-deep)}.ss-hero-intro a.ss-secondary:hover{color:var(--accent-soft)}summary{cursor:pointer}summary:hover{color:var(--accent-deep)}.ss-field-input,select,textarea{font-family:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text)}.ss-field-input:hover,select:hover{border-color:var(--field)}input[type=\"range\"]{accent-color:var(--accent)}input[type=\"checkbox\"]{accent-color:var(--accent);width:20px;height:20px}input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--accent-deep);outline-offset:2px}a:focus-visible,button:focus-visible,label:focus-visible{outline:2px solid var(--accent-deep);outline-offset:2px}.ss-header a:focus-visible,.ss-hero-intro a:focus-visible,.ss-footer a:focus-visible{outline-color:var(--on-field)}.file-chip{background:var(--surface);border:1px solid var(--line);border-radius:8px}.file-name{overflow-wrap:anywhere}.slip{position:relative;background:var(--surface);border-radius:8px}.slip-row{color:var(--text-quiet)}.slip-step{color:var(--text);font-weight:700}.slip-status{color:var(--accent-deep);font-weight:700}.slip-status--soft{color:var(--text-quiet);font-weight:700}.slip-note{color:var(--text-quiet)}.slip-note a{color:var(--field)}.slip-corner{position:absolute;right:8px;bottom:8px;border-right:3px solid var(--accent);border-bottom:3px solid var(--accent);height:26px;width:26px}.bar{height:8px;background:var(--line-soft);border-radius:999px;overflow:hidden}.bar-fill{height:100%;background:var(--accent);border-radius:999px;width:100%}.tick{color:var(--accent)}@keyframes slipRow{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.s-working .slip-row,.s-result .slip-row,.s-working .slip-note,.s-result .slip-note{animation:slipRow .2s ease-out both}.s-working .slip-row:nth-child(2){animation-delay:.12s}.s-working .slip-row:nth-child(3){animation-delay:.24s}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;transform:none!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "contact-message",
+      "clean-file",
+      "inspect-image"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;700&display=swap"
+  ],
+  "ogImage": "/images/example-report-file.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Synthid Remover",
+          "href": "/"
+        },
+        {
+          "label": "Check for SynthID",
+          "href": "/check-for-synthid/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Help",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Refunds",
+          "href": "/refund/"
+        }
+      ]
+    },
+    {
+      "title": "Trust and legal",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Synthid Remover is an independent site run by its owner, not affiliated with, endorsed by or sponsored by Google. Cleanup is best effort: no output can promise that a given checker stops reading a file."
+}
