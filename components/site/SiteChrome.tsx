@@ -16,10 +16,10 @@ function withoutTrailingSlash(path: string) {
   return path.length > 1 && path.endsWith("/") ? path.slice(0, -1) : path;
 }
 
-export function SiteHeader({ config }: { config: SiteConfig }) {
+export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
   const pathname = usePathname();
   const ui = uiStringsFor(config.language);
-  const here = withoutTrailingSlash(pathname ?? "/");
+  const here = withoutTrailingSlash(currentPath ?? pathname ?? "/");
   return (
     <>
       <a className="ss-skip" href="#main">{ui.skipToContent}</a>
@@ -31,7 +31,9 @@ export function SiteHeader({ config }: { config: SiteConfig }) {
             <span className="ss-brand-name">{config.brandName}</span>
           </a>
           <nav className="ss-header-nav" aria-label={ui.navAria}>
-            {config.nav.map((item) => (
+            {/* The brand link already opens the home page from the same row;
+                the home entry stays in the phone menu so it keeps its access. */}
+            {config.nav.filter((item) => item.href !== "/").map((item) => (
               <a
                 key={item.href}
                 href={item.href}
