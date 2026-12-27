@@ -202,9 +202,9 @@ async function contactRoute(request, env) {
 }
 
 async function eventsRoute(request) {
-  // Aggregate site events: accepted without identifiers, never stored.
+  // Never acknowledge an event without a confirmed write.
   if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
-  return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
+  return json({ error: "storage_unavailable" }, 503);
 }
 
 export async function handleShipsiteApi(request, env, ctx) {
