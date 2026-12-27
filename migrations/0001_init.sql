@@ -7,13 +7,11 @@
 -- The contact form's messages: what the Worker stores so the owner can reply.
 CREATE TABLE IF NOT EXISTS shipsite_contact_messages (
   id TEXT PRIMARY KEY,
-  topic TEXT NOT NULL DEFAULT 'message',
-  email TEXT NOT NULL,
-  message TEXT NOT NULL,
+  path TEXT NOT NULL,
+  payload TEXT NOT NULL,
   created_at TEXT NOT NULL
 );
-CREATE INDEX IF NOT EXISTS idx_contact_email_time
-  ON shipsite_contact_messages (email, created_at);
+CREATE INDEX IF NOT EXISTS idx_contact_time ON shipsite_contact_messages (created_at);
 
 -- Usage summaries the Worker keeps for paid plans' monthly counts.
 CREATE TABLE IF NOT EXISTS usage_events (

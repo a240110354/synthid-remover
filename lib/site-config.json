@@ -1414,6 +1414,7 @@
   ],
   "footerNote": "Synthid Remover is an independent site run by its owner, not affiliated with, endorsed by or sponsored by Google. Cleanup is best effort: no output can promise that a given checker stops reading a file.",
   "contactEmail": "hello@synthidremover.xyz",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1423,7 +1424,6 @@
     ],
     "reviewPricing": true
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-WZSE04DQGD",
     "clarity": "zz6h8gmodj",

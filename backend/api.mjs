@@ -130,15 +130,41 @@ async function usageRoute(request, env, url) {
   return null;
 }
 
+// First use may precede migrations. Preserve the original table when upgrading
+// the earlier column-based layout; D1 rolls back the entire batch on error.
+async function ensureContactTable(db) {
+  const columns = await db.prepare("PRAGMA table_info(shipsite_contact_messages)").all();
+  const names = new Set(columns.results.map(column => column.name));
+  if (names.has("payload") && names.has("path")) return;
+  const create = db.prepare(`CREATE TABLE IF NOT EXISTS shipsite_contact_messages (
+  id TEXT PRIMARY KEY,
+  path TEXT NOT NULL,
+  payload TEXT NOT NULL,
+  created_at TEXT NOT NULL
+)`);
+  const index = db.prepare("CREATE INDEX IF NOT EXISTS idx_contact_time ON shipsite_contact_messages (created_at)");
+  if (!names.size) {
+    await db.batch([create, index]);
+    return;
+  }
+  if (!["email", "topic", "message"].every(key => names.has(key))) throw new Error("Unknown contact schema");
+  await db.batch([
+    db.prepare("ALTER TABLE shipsite_contact_messages RENAME TO shipsite_contact_messages_legacy"),
+    create,
+    db.prepare(`INSERT INTO shipsite_contact_messages (id, path, payload, created_at)
+      SELECT id, '/contact/', json_object('name', '', 'email', email, 'message', message, 'topic', topic), created_at
+      FROM shipsite_contact_messages_legacy`),
+    db.prepare("DROP INDEX IF EXISTS idx_contact_time"),
+    index,
+  ]);
+}
+
 async function contactRoute(request, env) {
-  const body = await readBody(request);
+  const body = (await readBody(request)) ?? {};
   const topic = typeof body.topic === "string" ? body.topic.slice(0, 200) : "";
   const email = typeof body.email === "string" ? body.email.trim() : "";
   const message = typeof body.message === "string" ? body.message.trim() : "";
-  // The form contract has two inputs — the reply address and the message.
-  // A topic stays optional (the platform probe sends email + message only),
-  // so the form and the endpoint agree on what is required.
-  const topicValue = topic || "message";
+  const name = typeof body.name === "string" ? body.name.trim() : "";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !message || message.length > 20000) {
     return json({ error: "validation_failed" }, 400);
   }
@@ -153,13 +179,26 @@ async function contactRoute(request, env) {
       503
     );
   }
-  const hourAgo = new Date(Date.now() - 3600_000).toISOString();
-  const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE email = ? AND created_at >= ?").bind(email, hourAgo).first();
-  if (recent.n >= 5) return json({ error: "rate_limited", message: "Too many messages from this address in the last hour. Please try again later." }, 429);
-  await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, topic, email, message, created_at) VALUES (?, ?, ?, ?, ?)")
-    .bind(crypto.randomUUID(), topicValue, email, message, new Date().toISOString())
-    .run();
-  return json({ stored: true });
+  const now = Date.now();
+  const hourAgo = new Date(now - 3600_000).toISOString();
+  const id = "msg_" + Array.from(crypto.getRandomValues(new Uint8Array(8)), byte => byte.toString(16).padStart(2, "0")).join("");
+  const payload = JSON.stringify({ name, email, message, ...(topic ? { topic } : {}) });
+  try {
+    await ensureContactTable(env.DB);
+    // Count and insert together so simultaneous sends cannot exceed the limit.
+    const result = await env.DB.prepare(`INSERT INTO shipsite_contact_messages (id, path, payload, created_at)
+      SELECT ?, '/contact/', ?, ? WHERE (
+        SELECT COUNT(*) FROM shipsite_contact_messages
+        WHERE created_at >= ? AND CASE WHEN json_valid(payload) THEN json_extract(payload, '$.email') END = ?
+      ) < 5`)
+      .bind(id, payload, new Date(now).toISOString(), hourAgo, email)
+      .run();
+    if (!result.success || result.meta?.changes == null) throw new Error("Contact write not confirmed");
+    if (result.meta.changes === 0) return json({ error: "rate_limited", message: "Too many messages from this address in the last hour. Please try again later." }, 429);
+    return json({ stored: true });
+  } catch {
+    return json({ error: "storage_unavailable" }, 503);
+  }
 }
 
 async function eventsRoute(request) {
