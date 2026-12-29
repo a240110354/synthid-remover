@@ -444,3 +444,5 @@ table.ss-table {
 
 /* Field edges stand at 3:1 against their ground (WCAG 1.4.11). */
 .ss-field-input, select, textarea { border-color: var(--text-quiet); }
+
+.ss-tool-more .ss-fields { background: var(--surface); color: var(--text); }

@@ -201,10 +201,19 @@ async function contactRoute(request, env) {
   }
 }
 
+const serverOnlyEvents = new Set([
+  "purchase", "refund", "paid_task", "checkout_started", "checkout_completed",
+  "checkout_expired", "payment_failed",
+]);
+
 async function eventsRoute(request) {
-  // Aggregate site events: accepted without identifiers, never stored.
   if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
-  return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
+  const event = await readBody(request);
+  if (typeof event?.name !== "string" || !event.name.trim() || serverOnlyEvents.has(event.name)) {
+    return json({ error: "invalid_event" }, 400);
+  }
+  // No authorized event store is bound. Never acknowledge an unwritten event.
+  return json({ error: "event_storage_unavailable" }, 503);
 }
 
 export async function handleShipsiteApi(request, env, ctx) {

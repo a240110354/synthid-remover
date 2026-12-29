@@ -8,6 +8,7 @@
 
 import { usePathname } from "next/navigation";
 import { Footer } from "@/components/Layout";
+import { AnalyticsTags } from "@/components/AnalyticsTags";
 import { SiteEvents } from "@/components/SiteEvents";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -24,6 +25,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
     <>
       <a className="ss-skip" href="#main">{ui.skipToContent}</a>
       <header className="ss-header" data-chrome="site">
+        <AnalyticsTags />
         <SiteEvents />
         <div className="ss-container ss-header-row">
           <a className="ss-brand" href="/" aria-label={config.brandName}>
