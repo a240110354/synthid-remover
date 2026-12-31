@@ -19,7 +19,10 @@ export default function ContactPage({ content, config }: { content: PageContent;
       <SiteHeader config={config} />
       <main id="main" className="page-contact">
         <div className="ss-container">
-          <header className="page-title">
+          {/* The kit's container-page composition (frame.css): a page head the
+              container rule recognises, and its kit sections in a data-section
+              group, so a nested .ss-lines section keeps one gutter, not two. */}
+          <header className="page-title ss-page-head">
             <h1>{content.h1}</h1>
             <p className="page-title-lede">{inline(content.heroText ?? "")}</p>
           </header>
@@ -29,20 +32,22 @@ export default function ContactPage({ content, config }: { content: PageContent;
             <ContactForm ui={ui} />
           </section>
 
-          {sections.map((section) => (
-            <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
-              {section.items?.length ? (
-                <Cards>
-                  {section.items.map((item) => (
-                    <article key={item.title} className="ss-card">
-                      <h3>{item.title}</h3>
-                      <p>{inline(item.body)}</p>
-                    </article>
-                  ))}
-                </Cards>
-              ) : null}
-            </Section>
-          ))}
+          <div data-section>
+            {sections.map((section) => (
+              <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+                {section.items?.length ? (
+                  <Cards>
+                    {section.items.map((item) => (
+                      <article key={item.title} className="ss-card">
+                        <h3>{item.title}</h3>
+                        <p>{inline(item.body)}</p>
+                      </article>
+                    ))}
+                  </Cards>
+                ) : null}
+              </Section>
+            ))}
+          </div>
         </div>
       </main>
       <SiteFooter config={config} />
