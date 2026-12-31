@@ -252,11 +252,11 @@ export default function CleanTool({ ui }: { ui: UiStrings }) {
             {working ? ui.workingLabel : file ? ui.primaryReady : ui.primaryNotReady}
           </PrimaryAction>
 
-          <div className="ss-aux-row">
+          {!file && <div className="ss-aux-row">
             <button type="button" className="ss-secondary" data-shipsite-sample="" onClick={sample}>
               {ui.primarySample}
             </button>
-          </div>
+          </div>}
 
           {working ? (
             <div className="ss-progress">
