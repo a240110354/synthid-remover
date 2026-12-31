@@ -202,10 +202,104 @@ async function contactRoute(request, env) {
   }
 }
 
-async function eventsRoute(request) {
-  // Aggregate site events: accepted without identifiers, never stored.
+// Server-only event names: only the Worker's own code writes these, with
+// evs_ + 16 lower-hex ids, straight into shipsite_events. A browser POST
+// naming one is refused; free-first launch has no checkout to write them.
+const SERVER_ONLY_EVENTS = new Set([
+  "purchase",
+  "refund",
+  "paid_task",
+  "checkout_started",
+  "checkout_completed",
+  "checkout_expired",
+  "payment_failed",
+]);
+const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
+const EVENT_SID = /^[A-Za-z0-9_-]{8,64}$/;
+
+// props the route accepts: a flat object of short strings, finite numbers
+// and booleans — anything else (nesting, long values) refuses the body.
+function shortProps(props) {
+  if (!props || typeof props !== "object" || Array.isArray(props)) return null;
+  const out = {};
+  for (const [key, value] of Object.entries(props)) {
+    if (typeof key !== "string" || key.length > 40) return null;
+    if (typeof value === "string") {
+      if (value.length > 200) return null;
+      out[key] = value;
+    } else if (typeof value === "number" && Number.isFinite(value)) {
+      out[key] = value;
+    } else if (typeof value === "boolean") {
+      out[key] = value;
+    } else {
+      return null;
+    }
+  }
+  return JSON.stringify(out);
+}
+
+function randomId(prefix) {
+  return (
+    prefix +
+    Array.from(crypto.getRandomValues(new Uint8Array(8)), (byte) =>
+      byte.toString(16).padStart(2, "0")
+    ).join("")
+  );
+}
+
+async function eventsRoute(request, env) {
   if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
-  return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
+  const body = (await readBody(request)) ?? {};
+  const name = typeof body.name === "string" ? body.name : "";
+  if (SERVER_ONLY_EVENTS.has(name)) return json({ error: "server_only_event" }, 400);
+  if (!EVENT_NAME.test(name)) return json({ error: "invalid_name" }, 400);
+  const path = typeof body.path === "string" && body.path.length <= 200 ? body.path : "";
+  const sid = typeof body.sid === "string" && EVENT_SID.test(body.sid) ? body.sid : null;
+  let props;
+  try {
+    // Absent props is an empty set, not a refusal: the kit may post a
+    // bare {name, path, sid}.
+    props = shortProps(body.props === undefined ? {} : body.props);
+  } catch {
+    props = null;
+  }
+  if (props === null) return json({ error: "invalid_props" }, 400);
+  if (!env.DB) {
+    // The site's event storage is not provisioned yet (no D1 bound as DB):
+    // say so plainly instead of acknowledging an event nothing keeps.
+    return json({ error: "storage_unavailable" }, 503);
+  }
+  const id = randomId("evt_");
+  const occurredAt = new Date().toISOString();
+  try {
+    if (sid) {
+      // Rate-limit per visitor: at most 30 events a minute, counted and
+      // inserted against the same index so concurrent posts cannot exceed it.
+      const minuteAgo = new Date(Date.now() - 60_000).toISOString();
+      const result = await env.DB.prepare(
+        `INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid)
+         SELECT ?, ?, ?, ?, ?, ? WHERE (
+           SELECT COUNT(*) FROM shipsite_events
+           WHERE sid = ? AND occurred_at >= ?
+         ) < 30`
+      )
+        .bind(id, name, path, props, occurredAt, sid, sid, minuteAgo)
+        .run();
+      if (!result.success || result.meta?.changes == null) throw new Error("Event write not confirmed");
+      if (result.meta.changes === 0) return json({ error: "rate_limited" }, 429);
+      if (result.meta.changes !== 1) throw new Error("Unexpected event write count");
+    } else {
+      const result = await env.DB.prepare(
+        "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, NULL)"
+      )
+        .bind(id, name, path, props, occurredAt)
+        .run();
+      if (!result.success) throw new Error("Event write not confirmed");
+    }
+    return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
+  } catch {
+    return json({ error: "storage_unavailable" }, 503);
+  }
 }
 
 export async function handleShipsiteApi(request, env, ctx) {
@@ -213,7 +307,7 @@ export async function handleShipsiteApi(request, env, ctx) {
   const path = url.pathname;
   if (!path.startsWith("/api/")) return null;
   if (path.startsWith("/api/auth/")) return handleShipsiteAuth(request, env);
-  if (path === "/api/_site/events") return eventsRoute(request);
+  if (path === "/api/_site/events") return eventsRoute(request, env);
   if (path === "/api/_site/contact") {
     if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
     return contactRoute(request, env);
