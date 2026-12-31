@@ -147,12 +147,12 @@ async function ensureContactTable(db) {
     await db.batch([create, index]);
     return;
   }
-  if (!["email", "topic", "message"].every(key => names.has(key))) throw new Error("Unknown contact schema");
+  if (!["id", "email", "message", "created_at"].every(key => names.has(key))) throw new Error("Unknown contact schema");
   await db.batch([
     db.prepare("ALTER TABLE shipsite_contact_messages RENAME TO shipsite_contact_messages_legacy"),
     create,
     db.prepare(`INSERT INTO shipsite_contact_messages (id, path, payload, created_at)
-      SELECT id, '/contact/', json_object('name', '', 'email', email, 'message', message, 'topic', topic), created_at
+      SELECT id, '/contact/', json_object('name', ${names.has("name") ? "name" : "''"}, 'email', email, 'message', message, 'topic', ${names.has("topic") ? "topic" : "''"}), created_at
       FROM shipsite_contact_messages_legacy`),
     db.prepare("DROP INDEX IF EXISTS idx_contact_time"),
     index,
@@ -195,6 +195,7 @@ async function contactRoute(request, env) {
       .run();
     if (!result.success || result.meta?.changes == null) throw new Error("Contact write not confirmed");
     if (result.meta.changes === 0) return json({ error: "rate_limited", message: "Too many messages from this address in the last hour. Please try again later." }, 429);
+    if (result.meta.changes !== 1) throw new Error("Unexpected contact write count");
     return json({ stored: true });
   } catch {
     return json({ error: "storage_unavailable" }, 503);

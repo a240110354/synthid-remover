@@ -49,11 +49,11 @@ export default function ContactForm({ ui }: { ui: UiStrings }) {
           message: message.trim().replace(/\s+/g, " "),
         }),
       });
-      if (res.ok) {
+      const data = (await res.json()) as { stored?: boolean; error?: string };
+      if (res.ok && data.stored === true) {
         answer("done");
         return;
       }
-      const data = (await res.json().catch(() => ({}))) as { error?: string };
       answer(data.error === "storage_unavailable" ? "unavailable" : "error");
     } catch {
       answer("error");
