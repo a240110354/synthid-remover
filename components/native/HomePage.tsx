@@ -111,7 +111,7 @@ export default function HomePage({ content, config }: { content: PageContent; co
       // gives the section its visual anchor and keeps every fact and link.
       return (
         <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
-          <div className="ss-scroll">
+          <div className="ss-grid"><div className="ss-scroll">
             <table className="ss-table">
               <thead>
                 <tr>
@@ -128,7 +128,7 @@ export default function HomePage({ content, config }: { content: PageContent; co
                 ))}
               </tbody>
             </table>
-          </div>
+          </div></div>
         </Section>
       );
     }
@@ -139,7 +139,7 @@ export default function HomePage({ content, config }: { content: PageContent; co
     <>
       <SiteHeader config={config} />
       <main id="main" className="page-home">
-        <HeroTool id="tool" title={content.h1} intro={content.heroText}>
+        <HeroTool id="tool" title={content.h1} intro={<div><div className="ss-head"><p className="ss-lead">{inline(content.heroText)}</p></div></div>}>
           <CleanTool ui={ui} />
         </HeroTool>
 

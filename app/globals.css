@@ -448,3 +448,10 @@ table.ss-table {
 
 :where(p, li) { text-wrap: pretty; }
 :is(h1, h2, h3, .ss-lead, .ss-lead > p, .page-title-lede) { text-wrap: balance; }
+
+/* Preserve whole row-label words inside the scrollable table. */
+.ss-table tbody th { overflow-wrap: normal; word-break: normal; white-space: nowrap; }
+
+/* An inline link and the rest of its benefit form one sentence. */
+.ss-plan-features > li:has(> a) { display: block; }
+.ss-plan-features > li:has(> a)::before { content: "\2713\00a0"; }
