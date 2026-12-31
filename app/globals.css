@@ -424,6 +424,7 @@ table.ss-table {
 
 /* ---- Tool parts the kit has no style of its own for ---- */
 
+.ss-tool-more { background: var(--surface); color: var(--text); }
 .ss-tool-input { display: grid; gap: 16px; }
 .ss-tool-result { display: grid; gap: 4px; }
 .ss-drop-title { font-weight: 700; font-size: 1.05rem; margin: 0; }
