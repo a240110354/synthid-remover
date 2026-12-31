@@ -445,3 +445,6 @@ table.ss-table {
 
 /* Field edges stand at 3:1 against their ground (WCAG 1.4.11). */
 .ss-field-input, select, textarea { border-color: var(--text-quiet); }
+
+:where(p, li) { text-wrap: pretty; }
+:is(h1, h2, h3, .ss-lead, .ss-lead > p, .page-title-lede) { text-wrap: balance; }

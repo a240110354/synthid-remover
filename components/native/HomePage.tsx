@@ -89,10 +89,6 @@ export default function HomePage({ content, config }: { content: PageContent; co
   const [primaryCta, secondaryCta] = content.ctas ?? [];
   const ctaRow: ReactNode = (
     <div className="ss-cta-row">
-      {primaryCta ? (
-        // The page's own tool: the primary closing action scrolls back to it.
-        <a className="ss-primary ss-cta" href="#tool">{primaryCta.label}</a>
-      ) : null}
       {secondaryCta ? (
         <a className="ss-secondary ss-cta" href={secondaryCta.href}>{secondaryCta.label}</a>
       ) : null}
@@ -152,6 +148,11 @@ export default function HomePage({ content, config }: { content: PageContent; co
         <Section id="faq" title={ui.faqTitle}>
           <Faq items={content.faq ?? []} />
         </Section>
+
+        <Closing
+          title="Ready to clean your image?"
+          action={<a className="ss-primary ss-cta" href="#tool">{primaryCta?.label ?? ui.chooseImage}</a>}
+        />
       </main>
       <SiteFooter config={config} />
     </>
